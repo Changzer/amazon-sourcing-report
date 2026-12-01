@@ -30,6 +30,8 @@ jobs:
       contents: read
       pages: write
       id-token: write
+      # deploy-pages lists the uploaded artifact. Without actions:read that list is empty.
+      actions: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
