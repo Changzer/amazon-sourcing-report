@@ -1,0 +1,545 @@
+(function () {
+  const controls = document.querySelector("#controls");
+  const reportRoot = document.querySelector("#report");
+
+  let report = null;
+  let marketId = "us";
+  let week = "";
+  let optionsMarket = null;
+
+  function h(tag, props, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props || {})) {
+      if (value == null || value === false) continue;
+      if (key === "class") node.className = value;
+      else if (key === "text") node.textContent = String(value);
+      else node.setAttribute(key, String(value));
+    }
+    for (const child of children) {
+      if (child == null || child === false) continue;
+      node.append(child.nodeType ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  }
+
+  function siteBase() {
+    const url = new URL(window.location.href);
+    if (!url.pathname.endsWith("/")) {
+      if (/\.html?$/i.test(url.pathname)) url.pathname = url.pathname.replace(/[^/]+$/, "");
+      else url.pathname += "/";
+    }
+    url.search = "";
+    url.hash = "";
+    return url.href;
+  }
+
+  function asset(path) {
+    return new URL(path, siteBase()).href;
+  }
+
+  function currentMarket() {
+    return report.markets.find((market) => market.id === marketId) || report.markets[0];
+  }
+
+  function sortedEditions(market) {
+    return [...(market.editions || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  }
+
+  function resolveEdition(market) {
+    const editions = sortedEditions(market);
+    if (!editions.length) return null;
+    return editions.find((edition) => edition.date === week) || editions[0];
+  }
+
+  function isLatest(market, edition) {
+    return sortedEditions(market)[0]?.date === edition?.date;
+  }
+
+  function readFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("market");
+    marketId = report.markets.some((market) => market.id === requested) ? requested : report.markets[0].id;
+    week = params.get("week") || "";
+  }
+
+  function syncUrl() {
+    const url = new URL(window.location.href);
+    url.searchParams.set("market", marketId);
+    if (week) url.searchParams.set("week", week);
+    else url.searchParams.delete("week");
+    const next = url.pathname + url.search + url.hash;
+    const current = window.location.pathname + window.location.search + window.location.hash;
+    if (next !== current) history.pushState(null, "", next);
+  }
+
+  function syncTitle(market, edition) {
+    if (!edition) {
+      document.title = market.label + " · Amazon sourcing report";
+      return;
+    }
+    document.title = market.label + " · " + edition.label + " · Amazon sourcing report";
+  }
+
+  function safeImageFile(file) {
+    return typeof file === "string" && /^[A-Za-z0-9._-]+$/.test(file);
+  }
+
+  function amazonUrl(raw, market) {
+    let url;
+    try {
+      url = new URL(raw);
+    } catch {
+      return null;
+    }
+    const host = url.hostname;
+    const domain = market.domain;
+    const okHost = host === domain || host === "www." + domain;
+    if (url.protocol !== "https:" || !okHost) return null;
+    return url;
+  }
+
+  function buildChrome() {
+    const marketField = h("fieldset", {}, h("legend", { text: "Market" }));
+    const toggle = h("div", { class: "market-toggle", role: "group" });
+    for (const market of report.markets) {
+      const button = h("button", { type: "button", "data-market": market.id, "aria-pressed": "false" });
+      button.append(
+        h("span", { class: "market-label", text: market.label }),
+        h("span", { class: "market-domain", text: market.domain }),
+      );
+      button.addEventListener("click", () => {
+        marketId = market.id;
+        syncUrl();
+        syncChrome();
+        renderReport();
+      });
+      toggle.append(button);
+    }
+    marketField.append(toggle);
+
+    const weekField = h("fieldset", { id: "week-field" }, h("legend", { text: "Week" }));
+    const select = h("select", { id: "week" });
+    select.addEventListener("change", () => {
+      const newest = sortedEditions(currentMarket())[0];
+      week = select.value === newest?.date ? "" : select.value;
+      syncUrl();
+      syncChrome();
+      renderReport();
+    });
+    const latestButton = h("button", {
+      type: "button",
+      id: "latest",
+      class: "latest-btn",
+      text: "Latest week",
+    });
+    latestButton.addEventListener("click", () => {
+      week = "";
+      syncUrl();
+      syncChrome();
+      renderReport();
+    });
+    weekField.append(
+      h("div", { class: "week-controls" }, select, latestButton),
+      h("p", { id: "week-status", class: "week-status" }),
+    );
+    controls.replaceChildren(marketField, weekField);
+  }
+
+  function syncChrome() {
+    const market = currentMarket();
+    for (const button of controls.querySelectorAll("[data-market]")) {
+      button.setAttribute("aria-pressed", button.dataset.market === market.id ? "true" : "false");
+    }
+    const weekField = document.querySelector("#week-field");
+    const select = document.querySelector("#week");
+    const latestButton = document.querySelector("#latest");
+    const status = document.querySelector("#week-status");
+    if (!market.editions || !market.editions.length) {
+      weekField.hidden = true;
+      return;
+    }
+    weekField.hidden = false;
+    if (optionsMarket !== market.id) {
+      select.replaceChildren();
+      sortedEditions(market).forEach((edition, index) => {
+        const option = document.createElement("option");
+        option.value = edition.date;
+        option.textContent = index === 0 ? edition.label + " (latest)" : edition.label;
+        select.append(option);
+      });
+      optionsMarket = market.id;
+    }
+    const edition = resolveEdition(market);
+    select.value = edition.date;
+    const latest = isLatest(market, edition);
+    latestButton.setAttribute("aria-pressed", latest ? "true" : "false");
+    status.textContent = latest ? "Showing the latest week." : "Showing an earlier week.";
+  }
+
+  function screeningCopy(screening) {
+    const base =
+      "Of the " +
+      screening.reviewed +
+      " picks reviewed for this edition, " +
+      screening.screenedOut +
+      " were screened out for paperwork and are not listed";
+    const breakdown = screening.screenedOutBreakdown;
+    if (!breakdown) return base + ".";
+    return (
+      base +
+      ": " +
+      breakdown.light +
+      " for light extra documents, " +
+      breakdown.needsCertification +
+      " because they need certification."
+    );
+  }
+
+  function screeningBar(edition) {
+    const screening = edition.screening;
+    const label =
+      screening.published +
+      " published, " +
+      screening.screenedOut +
+      " screened out, of " +
+      screening.reviewed +
+      " reviewed";
+    const bar = h("div", { class: "mix", role: "img", "aria-label": label });
+    const published = h("span", { class: "mix-pub" });
+    published.style.flexGrow = String(screening.published);
+    published.style.flexBasis = "0";
+    const screened = h("span", { class: "mix-out" });
+    screened.style.flexGrow = String(screening.screenedOut);
+    screened.style.flexBasis = "0";
+    if (screening.published) bar.append(published);
+    if (screening.screenedOut) bar.append(screened);
+    const legend = h(
+      "ul",
+      { class: "legend" },
+      h("li", {}, h("i", { class: "swatch pub", "aria-hidden": "true" }), "Published " + screening.published),
+      h("li", {}, h("i", { class: "swatch out", "aria-hidden": "true" }), "Screened out " + screening.screenedOut),
+    );
+    return h("div", {}, bar, legend);
+  }
+
+  function categoryChart(picks) {
+    const counts = new Map();
+    for (const pick of picks) {
+      const label = (report.categoryShort && report.categoryShort[pick.category]) || pick.category;
+      const row = counts.get(label) || { label, full: pick.category, n: 0 };
+      row.n += 1;
+      counts.set(label, row);
+    }
+    const rows = [...counts.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
+    const max = rows.reduce((highest, row) => Math.max(highest, row.n), 1);
+    const chart = h("div", {
+      class: "cats",
+      role: "img",
+      "aria-label": rows.map((row) => row.full + ": " + row.n).join(", ") || "No published picks",
+    });
+    for (const row of rows) {
+      const fill = h("span", { class: "cat-fill" });
+      fill.style.width = (row.n / max) * 100 + "%";
+      chart.append(
+        h(
+          "div",
+          { class: "cat" },
+          h("span", { class: "cat-name", title: row.full, text: row.label }),
+          h("span", { class: "cat-track" }, fill),
+          h("span", { class: "cat-n", text: String(row.n) }),
+        ),
+      );
+    }
+    return chart;
+  }
+
+  function figure(pick) {
+    if (!pick.image || !safeImageFile(pick.image.file)) {
+      return h("figure", { class: "photo" }, h("div", { class: "photo-missing", text: "No photo in this snapshot" }));
+    }
+    const image = h("img", {
+      src: asset("images/" + pick.image.file),
+      alt: pick.image.alt || "",
+      width: pick.image.width || "",
+      height: pick.image.height || "",
+    });
+    return h("figure", { class: "photo" }, image);
+  }
+
+  function metrics(pick) {
+    const parts = [];
+    if (pick.price) parts.push(pick.price);
+    if (pick.rating && pick.reviews) parts.push(pick.rating + " · " + pick.reviews + " reviews");
+    else if (pick.rating) parts.push(pick.rating);
+    else if (pick.reviews) parts.push(pick.reviews + " reviews");
+    if (pick.asin) parts.push("ASIN " + pick.asin);
+    return parts.join(" · ");
+  }
+
+  function copyButton(text) {
+    const button = h("button", { type: "button", class: "copy", text: "Copy" });
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Select the term";
+      }
+      window.setTimeout(() => {
+        button.textContent = "Copy";
+      }, 1600);
+    });
+    return button;
+  }
+
+  function listingLink(pick, market) {
+    if (!pick.url) return null;
+    const url = amazonUrl(pick.url, market);
+    if (!url) return null;
+    const search = url.pathname === "/s" || url.pathname.startsWith("/s/");
+    return h(
+      "p",
+      { class: "listing" },
+      h("a", {
+        href: url.href,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        text: search ? "Amazon search" : "Amazon listing",
+      }),
+    );
+  }
+
+  function anchorId(edition, pick) {
+    return "pick-" + edition.date + "-" + pick.id;
+  }
+
+  function renderPick(market, edition, pick) {
+    const body = h("div", { class: "pick-body" });
+    const kicker = [pick.rank, pick.category].filter(Boolean).join(" · ");
+    if (kicker) body.append(h("p", { class: "kicker", text: kicker }));
+    body.append(h("h3", { text: pick.name }));
+    const line = metrics(pick);
+    if (line) body.append(h("p", { class: "metrics", text: line }));
+    if (pick.duty) body.append(h("p", { class: "tags" }, h("span", { class: "tag", text: pick.duty })));
+    if (pick.why) {
+      body.append(h("p", { class: "why" }, h("span", { class: "field-label", text: "Why it clears" }), pick.why));
+    }
+    if (pick.note) {
+      body.append(h("p", { class: "note" }, h("span", { class: "field-label", text: "Sourcing note" }), pick.note));
+    }
+    if (pick.search) {
+      body.append(
+        h(
+          "p",
+          { class: "search-line" },
+          h("span", { class: "field-label", text: "1688 / Yiwu search" }),
+          h("span", { class: "search-term", text: pick.search }),
+          copyButton(pick.search),
+        ),
+      );
+    }
+    const link = listingLink(pick, market);
+    if (link) body.append(link);
+    return h("article", { class: "pick", id: anchorId(edition, pick) }, figure(pick), body);
+  }
+
+  function cell(text, className) {
+    return h("td", className ? { class: className } : {}, text || "");
+  }
+
+  function renderTable(market, edition) {
+    const head = h("tr");
+    for (const [label, className] of [
+      ["Product", ""],
+      ["Category", ""],
+      ["Price", "num"],
+      ["Rank", "num"],
+      ["Rating", "num"],
+      ["Reviews", "num"],
+      ["1688 / Yiwu", ""],
+      ["Extra duty note", ""],
+      ["Link", ""],
+    ]) {
+      head.append(h("th", { scope: "col", class: className || null, text: label }));
+    }
+    const body = h("tbody");
+    for (const pick of edition.picks) {
+      const url = pick.url ? amazonUrl(pick.url, market) : null;
+      const search = url && (url.pathname === "/s" || url.pathname.startsWith("/s/"));
+      const linkCell = h("td");
+      if (url) {
+        linkCell.append(
+          h("a", {
+            href: url.href,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            text: search ? "Search" : "Listing",
+          }),
+        );
+      }
+      const nameCell = h("td");
+      nameCell.append(h("a", { href: "#" + anchorId(edition, pick), text: pick.name }));
+      body.append(
+        h(
+          "tr",
+          {},
+          nameCell,
+          cell(pick.category),
+          cell(pick.price, "num"),
+          cell(pick.rank, "num"),
+          cell(pick.rating, "num"),
+          cell(pick.reviews, "num"),
+          cell(pick.search),
+          cell(pick.duty),
+          linkCell,
+        ),
+      );
+    }
+    const table = h("table", {}, h("thead", {}, head), body);
+    return h(
+      "section",
+      { class: "block", id: "table" },
+      h("h2", { text: "Comparison table" }),
+      h("div", { class: "table-wrap" }, table),
+      h("p", {
+        class: "caption",
+        text: "Section 301 applies to nearly all of these Chinese-origin goods and is not repeated on each row. Extra duty note is only what this snapshot called out on top of that.",
+      }),
+    );
+  }
+
+  function renderPending(market) {
+    const agencies = Array.isArray(market.agencies) && market.agencies.length ? market.agencies.join(", ") : "";
+    return h(
+      "section",
+      { class: "pending" },
+      h("h2", { text: market.label }),
+      h("p", { class: "pending-note", text: market.pendingNote || "" }),
+      agencies
+        ? h(
+            "p",
+            { class: "pending-sub", text: "Brazil's import screen is stricter (" + agencies + ", and similar). When in doubt, leave the item out." },
+          )
+        : null,
+    );
+  }
+
+  function renderReport() {
+    const market = currentMarket();
+    const edition = resolveEdition(market);
+    syncTitle(market, edition);
+    if (!edition) {
+      reportRoot.replaceChildren(renderPending(market));
+      return;
+    }
+    const latest = isLatest(market, edition);
+    const bits = [];
+    if (edition.captured) bits.push("Captured " + edition.captured + ".");
+    if (market.currency) bits.push("Prices in " + market.currency + ".");
+    bits.push("Rank is the category Best Sellers position, not an overall sales rank.");
+    const parts = [
+      h(
+        "header",
+        { class: "edition-head" },
+        h("p", { class: "week-flag", text: latest ? "Latest week" : "Earlier snapshot" }),
+        h("h2", { class: "edition-title", text: edition.label }),
+        h("p", { class: "captured", text: bits.join(" ") }),
+      ),
+      h(
+        "section",
+        { class: "stats", "aria-label": "Screening counts" },
+        h("div", { class: "stat" }, h("b", { text: String(edition.screening.reviewed) }), h("span", { text: "Picks reviewed" })),
+        h("div", { class: "stat" }, h("b", { text: String(edition.screening.published) }), h("span", { text: "Published" })),
+        h("div", { class: "stat out" }, h("b", { text: String(edition.screening.screenedOut) }), h("span", { text: "Screened out" })),
+      ),
+      h(
+        "div",
+        { class: "split" },
+        h(
+          "section",
+          { class: "panel" },
+          h("h3", { text: "Paperwork screen" }),
+          screeningBar(edition),
+          h("p", { class: "caption", text: screeningCopy(edition.screening) + " Published picks are Clean only." }),
+        ),
+        h(
+          "section",
+          { class: "panel" },
+          h("h3", { text: "Category mix" }),
+          categoryChart(edition.picks),
+          h("p", { class: "caption", text: "Counts are published Clean picks in this edition, not the whole Best Sellers list." }),
+        ),
+      ),
+    ];
+    if (edition.highlights && edition.highlights.length) {
+      const list = h("ul", { class: "highlights" });
+      for (const item of edition.highlights) list.append(h("li", { text: item }));
+      parts.push(h("section", { class: "block" }, h("h2", { text: "This edition" }), list));
+    }
+    const catalog = h(
+      "section",
+      { class: "block", id: "catalog" },
+      h("h2", { text: "Published catalog" }),
+      h("p", {
+        text: latest
+          ? "Live catalog. Every item below is a Clean pick from the latest week: no certificate, and no special China export document."
+          : "Clean picks from this earlier snapshot. The live catalog is the latest week.",
+      }),
+    );
+    for (const pick of edition.picks) catalog.append(renderPick(market, edition, pick));
+    parts.push(catalog, renderTable(market, edition));
+    if (market.coverage && market.coverage.length) {
+      const list = h("ul", { class: "coverage" });
+      for (const item of market.coverage) list.append(h("li", { text: item }));
+      parts.push(h("details", { class: "block" }, h("summary", { text: "Coverage notes" }), list));
+    }
+    if (market.sourceLists && market.sourceLists.length) {
+      const list = h("ul", { class: "lists" });
+      for (const item of market.sourceLists) {
+        const url = amazonUrl(item.href, market);
+        const li = h("li");
+        if (url) {
+          li.append(h("a", { href: url.href, target: "_blank", rel: "noopener noreferrer", text: item.title }));
+        } else {
+          li.textContent = item.title;
+        }
+        list.append(li);
+      }
+      parts.push(h("details", { class: "block" }, h("summary", { text: "Best Sellers lists checked" }), list));
+    }
+    reportRoot.replaceChildren(...parts);
+  }
+
+  fetch(asset("data/report.json"), { cache: "no-cache" })
+    .then((response) => {
+      if (!response.ok) throw new Error(String(response.status));
+      return response.json();
+    })
+    .then((data) => {
+      if (!data || !Array.isArray(data.markets) || !data.markets.length) {
+        throw new Error("Report has no markets");
+      }
+      report = data;
+      readFromUrl();
+      buildChrome();
+      syncChrome();
+      renderReport();
+      const slot = document.querySelector("#next-update");
+      if (slot && data.nextUpdate) slot.textContent = data.nextUpdate;
+    })
+    .catch(() => {
+      reportRoot.replaceChildren(
+        h("p", {
+          class: "error",
+          text: "The report data could not be loaded. Open this site over HTTP so data/report.json can be read.",
+        }),
+      );
+    });
+
+  window.addEventListener("popstate", () => {
+    if (!report) return;
+    readFromUrl();
+    syncChrome();
+    renderReport();
+  });
+})();
