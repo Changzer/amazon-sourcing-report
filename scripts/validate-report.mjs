@@ -167,7 +167,7 @@ function checkPick(market, where, pick) {
       return;
     }
     const host = url.hostname;
-    const ok = url.protocol === "https:" && (host === market.domain || host === "www." + market.domain);
+    const ok = url.protocol === "https:" && (host === market.domain || host === "www." + market.domain || host === "produto." + market.domain);
     if (!ok) fail(label + " url is not " + market.domain);
     const asin = pick.url.match(/\/dp\/([A-Z0-9]{10})(?:[/?]|$)/);
     if (asin && pick.asin !== asin[1]) fail(label + " asin does not match the url");
