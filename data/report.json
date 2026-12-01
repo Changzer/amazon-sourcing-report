@@ -13,7 +13,23 @@
     "Sports & Outdoors": "Sports",
     "Arts, Crafts & Sewing": "Arts & Crafts",
     "Automotive": "Automotive",
-    "Patio, Lawn & Garden": "Patio & Garden"
+    "Patio, Lawn & Garden": "Patio & Garden",
+    "Casa": "Casa",
+    "Cozinha": "Cozinha",
+    "Ferramentas e Materiais de Construção": "Ferramentas",
+    "Papelaria e Escritório": "Papelaria",
+    "Pet Shop": "Pet Shop",
+    "Beleza": "Beleza",
+    "Esporte": "Esporte",
+    "Brinquedos e Jogos": "Brinquedos",
+    "Automotivo": "Automotivo",
+    "Jardim e Piscina": "Jardim",
+    "Acessórios para Celular": "Acessórios",
+    "Películas Protetoras de Tela para Celular": "Películas",
+    "Cases e Capas para Celular": "Capas",
+    "Organizadores de Roupas e para Guarda-Roupas": "Guarda-roupa",
+    "Ganchos, Gancheiras e Penduradores": "Ganchos",
+    "Materiais de Arte e de Artesanato": "Arte"
   },
   "markets": [
     {
@@ -414,8 +430,540 @@
         "ANATEL",
         "MAPA"
       ],
-      "pendingNote": "The first Brazil snapshot is scheduled for the next Monday run.",
-      "editions": []
+      "coverage": [
+        "amazon.com.br Best Sellers pages were readable via WebFetch and via curl of the public HTML (titles, prices, ranks, ratings, review counts, and ASINs). Product-detail pages were often thin or blocked in curl; ASINs were taken from the Best Sellers HTML and checked against the listing title on that same card.",
+        "The /gp/bestsellers/pet-shop URL loaded as “Best undefined” with no products. The working Pet Shop list is https://www.amazon.com.br/gp/bestsellers/pet-products.",
+        "Movers & Shakers could not be read as a product list. https://www.amazon.com.br/gp/movers-and-shakers opened but listed no products. Category pages for Casa, Cozinha, and Esporte showed that no movers and shakers were available. A WebSearch check of the Automotivo movers page reported the same empty state. No rank-change figures were invented, and there is no prior Brazil edition to compare against.",
+        "The Casa, Cozinha, Pet Shop, Beleza, and Brinquedos parent top 30s were readable but were dominated by cleaning chemicals, electrical appliances, pet food and veterinary drugs, cosmetics, and toys. Those gaps are about mix and the stricter Brazil screen, not a failed fetch.",
+        "PACK LIXO (B0CC2SX32M) had no usable official photo on the Best Sellers card, so that pick has no image file."
+      ],
+      "sourceLists": [
+        {
+          "title": "Mais Vendidos em Casa",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/home"
+        },
+        {
+          "title": "Mais Vendidos em Cozinha",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/kitchen"
+        },
+        {
+          "title": "Mais Vendidos em Ferramentas e Materiais de Construção",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/hi"
+        },
+        {
+          "title": "Mais Vendidos em Papelaria e Escritório",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/office"
+        },
+        {
+          "title": "Mais Vendidos em Pet Shop",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/pet-products"
+        },
+        {
+          "title": "Mais Vendidos em Beleza",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/beauty"
+        },
+        {
+          "title": "Mais Vendidos em Esporte",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/sports"
+        },
+        {
+          "title": "Mais Vendidos em Brinquedos e Jogos",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/toys"
+        },
+        {
+          "title": "Mais Vendidos em Automotivo",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/automotive"
+        },
+        {
+          "title": "Mais Vendidos em Jardim e Piscina",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/lawn-and-garden"
+        },
+        {
+          "title": "Mais Vendidos em Acessórios para Celular",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/electronics/16243888011"
+        },
+        {
+          "title": "Mais Vendidos em Películas Protetoras de Tela para Celular",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/electronics/16244091011"
+        },
+        {
+          "title": "Mais Vendidos em Cases e Capas para Celular",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/electronics/21213406011"
+        },
+        {
+          "title": "Mais Vendidos em Organizadores de Roupas e para Guarda-Roupas",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/home/17100588011"
+        },
+        {
+          "title": "Mais Vendidos em Ganchos, Gancheiras e Penduradores",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/home/17100593011"
+        },
+        {
+          "title": "Mais Vendidos em Materiais de Arte e de Artesanato",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/bestsellers/office/17095636011"
+        },
+        {
+          "title": "Movers & Shakers (all categories)",
+          "site": "amazon.com.br",
+          "href": "https://www.amazon.com.br/gp/movers-and-shakers"
+        }
+      ],
+      "editions": [
+        {
+          "date": "2026-12-01",
+          "label": "Dec 1, 2026 · First snapshot",
+          "captured": "Dec 1, 2026, about 2:28 PM Asia/Shanghai",
+          "screening": {
+            "reviewed": 467,
+            "published": 20,
+            "screenedOut": 447,
+            "screenedOutBreakdown": {
+              "light": 190,
+              "needsCertification": 257
+            }
+          },
+          "highlights": [
+            "Captured Dec 1, 2026, about 2:28 PM Asia/Shanghai, from public amazon.com.br Best Sellers. This is the first Brazil snapshot, so there is no prior Brazil edition to compare ranks against.",
+            "Movers & Shakers pages opened but listed no products, including all-categories, Casa, Cozinha, and Esporte. No rank-change figures were invented.",
+            "Brazil parent-category bestsellers are dominated by regulated goods: cleaners and appliances in Casa, kitchen electrics and food-contact ware in Cozinha, pet food and veterinary drugs in Pet Shop, cosmetics in Beleza, and toys in Brinquedos. The Clean catalog therefore leans on Papelaria, phone-accessory sublists, garden hand tools, and a few auto and home-organization items.",
+            "JETech's iPhone 17 glass 3-pack is #1 in Películas Protetoras de Tela, at R$ 79,00, with 86.796 reviews. A clear iPhone 17 slim case is #1 in Cases e Capas at R$ 23,90. The US catalog's parallel form is still an iPhone 18 / 17 Pro glass 3-pack.",
+            "A 5-pack of mini resistance bands holds #5 in Esporte at R$ 10,49. Papelaria contributed copy paper, a gel pen, a canvas, a drawing pad, and sticky notes. Velvet hangers and adhesive hooks led their Casa sublists but did not appear in the Casa parent top 30.",
+            "The Brazil import screen is stricter than the US one. Food-contact kitchen tools, electrical goods, telecom, cosmetics, toys, and most chemicals were left out of this published catalog even when a similar form might appear in a US discussion."
+          ],
+          "picks": [
+            {
+              "id": "jetech-glass",
+              "name": "JETech 3-pack tempered glass for iPhone 17",
+              "url": "https://www.amazon.com.br/dp/B0FJL9J43M",
+              "category": "Películas Protetoras de Tela para Celular",
+              "price": "R$ 79,00",
+              "rank": "#1",
+              "rating": "4.7",
+              "reviews": "86.796",
+              "note": "Number 1 on the screen-protector Best Sellers list, with 86.796 reviews. 9H tempered glass, 3-pack, HD clear, with a quick-install tool, listed as case-compatible. This is the same OEM form as the US Ailun glass pick, but the Brazil number-1 slot is still iPhone 17, not iPhone 18.",
+              "search": "iPhone 17 钢化膜 3片 定位",
+              "certification": "Clean",
+              "why": "Adult phone glass; no ANATEL, Inmetro, battery, or DG",
+              "asin": "B0FJL9J43M",
+              "image": {
+                "file": "jetech-glass.jpg",
+                "width": 1600,
+                "height": 1600,
+                "alt": "JETech 3-pack tempered glass screen protectors for iPhone 17, with an installation tool"
+              }
+            },
+            {
+              "id": "iphone17-case",
+              "name": "Transparent slim anti-impact case for iPhone 17",
+              "url": "https://www.amazon.com.br/dp/B0H38ZB5KN",
+              "category": "Cases e Capas para Celular",
+              "price": "R$ 23,90",
+              "rank": "#1",
+              "rating": "4.5",
+              "reviews": "200",
+              "note": "Number 1 on the phone-case Best Sellers list, and also #17 on the parent Acessórios para Celular list, at the same R$ 23,90. Clear slim case with camera- and screen-lip protection. Review count is still low (200) relative to the glass pick.",
+              "search": "iPhone 17 透明手机壳 防摔",
+              "certification": "Clean",
+              "why": "Passive plastic case; no magnets, radio, charger, or ANATEL",
+              "asin": "B0H38ZB5KN",
+              "image": {
+                "file": "iphone17-case.jpg",
+                "width": 1920,
+                "height": 2560,
+                "alt": "Transparent slim anti-impact case for iPhone 17, with a raised camera lip"
+              }
+            },
+            {
+              "id": "resistance-bands",
+              "name": "5-pack mini resistance bands for Pilates and yoga",
+              "url": "https://www.amazon.com.br/dp/B07KQMVYKL",
+              "category": "Esporte",
+              "price": "R$ 10,49",
+              "rank": "#5",
+              "rating": "4.0",
+              "reviews": "5.497",
+              "note": "Number 5 on the Esporte Best Sellers list. A generic 5-piece mini-band kit for stretching, Pilates, and gym work. One of the few clearly small, low-price generic goods in a sports list otherwise heavy on exercise bikes and branded bottles.",
+              "search": "弹力带 迷你阻力圈 5件套",
+              "certification": "Clean",
+              "why": "Rubber/textile fitness bands; no electrical parts, and the listing is not a children's toy",
+              "asin": "B07KQMVYKL",
+              "image": {
+                "file": "resistance-bands.jpg",
+                "width": 2560,
+                "height": 2560,
+                "alt": "Set of five mini resistance bands in different strengths"
+              }
+            },
+            {
+              "id": "pruning-shears",
+              "name": "PALISAD 180 mm pruning shears",
+              "url": "https://www.amazon.com.br/dp/B0799M31S3",
+              "category": "Jardim e Piscina",
+              "price": "R$ 21,19",
+              "rank": "#15",
+              "rating": "4.7",
+              "reviews": "13.495",
+              "note": "Number 15 in Jardim e Piscina. 180 mm hand pruners with a lock, a spring, a U8 steel blade, and a rubberized handle. A long review history for a small garden hand tool, on a list otherwise dominated by pressure washers and insecticides.",
+              "search": "修枝剪 180mm 弹簧锁",
+              "certification": "Clean",
+              "why": "Manual garden shears; no Inmetro electrical or pesticide rules",
+              "asin": "B0799M31S3",
+              "image": {
+                "file": "pruning-shears.jpg",
+                "width": 1600,
+                "height": 1600,
+                "alt": "PALISAD 180 mm pruning shears with a lock and a spring"
+              }
+            },
+            {
+              "id": "pack-lixo",
+              "name": "PACK LIXO lavender trash bags, 34x38, for sink and bathroom",
+              "url": "https://www.amazon.com.br/dp/B0CC2SX32M",
+              "category": "Jardim e Piscina",
+              "price": "R$ 8,00",
+              "rank": "#10",
+              "rating": "4.8",
+              "reviews": "2.052",
+              "note": "Number 10 in Jardim e Piscina. Scented 34x38 cm bags for small bathroom or sink bins. A simple plastic-film SKU, similar in spirit to the US poop-bag pick. The Best Sellers card had no usable official photo, so this pick has no image file.",
+              "search": "垃圾袋 薰衣草 34x38",
+              "certification": "Clean",
+              "why": "Finished plastic bags; not a chemical product, pesticide, or dangerous good",
+              "asin": "B0CC2SX32M"
+            },
+            {
+              "id": "tramontina-sprayer",
+              "name": "Tramontina 450 ml manual plastic sprayer",
+              "url": "https://www.amazon.com.br/dp/B09WH3G8L5",
+              "category": "Jardim e Piscina",
+              "price": "R$ 12,57",
+              "rank": "#11",
+              "rating": "4.4",
+              "reviews": "3.055",
+              "note": "Number 11 in Jardim e Piscina. Empty 450 ml hand sprayer, sold as a plastic bottle, not as a filled pesticide. Tramontina is a major Brazilian brand, but the form is a standard OEM sprayer a factory can supply.",
+              "search": "手动喷壶 450ml 塑料",
+              "certification": "Clean",
+              "why": "Empty plastic hand sprayer; no fill, no electrical pump, no MAPA pesticide registration",
+              "asin": "B09WH3G8L5",
+              "image": {
+                "file": "tramontina-sprayer.jpg",
+                "width": 1000,
+                "height": 1000,
+                "alt": "Tramontina 450 ml manual plastic spray bottle"
+              }
+            },
+            {
+              "id": "sun-shade",
+              "name": "Foldable windshield sun shade",
+              "url": "https://www.amazon.com.br/dp/B0F6ZG5BJJ",
+              "category": "Automotivo",
+              "price": "R$ 20,99",
+              "rank": "#26",
+              "rating": "4.1",
+              "reviews": "778",
+              "note": "Number 26 in Automotivo. Retractable or foldable windshield sun shade with a thermal/UV claim, listed as black. One of the few non-chemical, non-electrical car accessories in this week's automotive top 30.",
+              "search": "汽车遮阳挡 前挡风 折叠",
+              "certification": "Clean",
+              "why": "Fabric or foil auto shade; no radio, battery, or Inmetro vehicle-safety cert in this form",
+              "asin": "B0F6ZG5BJJ",
+              "image": {
+                "file": "sun-shade.jpg",
+                "width": 1536,
+                "height": 1024,
+                "alt": "Foldable black windshield sun shade for a car"
+              }
+            },
+            {
+              "id": "door-stopper",
+              "name": "Comfort Door 80 cm synthetic-leather door draft stopper, black",
+              "url": "https://www.amazon.com.br/dp/B09N9VPLPV",
+              "category": "Automotivo",
+              "price": "R$ 9,50",
+              "rank": "#11",
+              "rating": "4.6",
+              "reviews": "3.065",
+              "note": "Number 11 on the Automotivo Best Sellers list, though the product itself is a home door draft stopper in synthetic leather, black, 80 cm, sold under Comfort Door. Cheap, small, and easy to ship.",
+              "search": "门底密封条 门缝挡风 80cm",
+              "certification": "Clean",
+              "why": "Fabric and synthetic-leather draft stopper; no electrical or chemical fill",
+              "asin": "B09N9VPLPV",
+              "image": {
+                "file": "door-stopper.jpg",
+                "width": 1200,
+                "height": 800,
+                "alt": "Black 80 cm synthetic-leather door draft stopper"
+              }
+            },
+            {
+              "id": "velvet-hangers",
+              "name": "50-pack slim velvet hangers with 360° hooks",
+              "url": "https://www.amazon.com.br/dp/B0BSHFFZH4",
+              "category": "Organizadores de Roupas e para Guarda-Roupas",
+              "price": "R$ 74,90",
+              "rank": "#1",
+              "rating": "4.8",
+              "reviews": "2.871",
+              "note": "Number 1 on the wardrobe-organizer Best Sellers list, not in the Casa parent top 30 (that list is mostly cleaners and appliances). 50 slim non-slip velvet hangers with 360° hooks, the same form as the US Amazon Basics 30-pack.",
+              "search": "植绒衣架 50个 360度",
+              "certification": "Clean",
+              "why": "Adult clothing hangers in plastic and flocking; no formal Brazil product cert",
+              "asin": "B0BSHFFZH4",
+              "image": {
+                "file": "br-velvet-hangers.jpg",
+                "width": 1600,
+                "height": 1600,
+                "alt": "Pack of slim velvet clothing hangers with rotating hooks"
+              }
+            },
+            {
+              "id": "adhesive-hooks",
+              "name": "10-pack clear adhesive wall hooks",
+              "url": "https://www.amazon.com.br/dp/B0GRWBFKJW",
+              "category": "Ganchos, Gancheiras e Penduradores",
+              "price": "R$ 11,99",
+              "rank": "#1",
+              "rating": "4.2",
+              "reviews": "376",
+              "note": "Number 1 on the hooks Best Sellers list. A 10-pack of clear no-drill adhesive hooks for kitchen, bath, or bedroom, the same form as the US DDMY hook pick. Review count is modest (376).",
+              "search": "透明无痕挂钩 10个",
+              "certification": "Clean",
+              "why": "Plastic adhesive hooks; finished article, not a chemical product or electrical good",
+              "asin": "B0GRWBFKJW",
+              "image": {
+                "file": "adhesive-hooks.jpg",
+                "width": 1024,
+                "height": 1024,
+                "alt": "Clear adhesive wall hooks in a 10-pack"
+              }
+            },
+            {
+              "id": "double-tape",
+              "name": "Scotch 3M heavy-duty double-sided tape, 24 mm x 2 m",
+              "url": "https://www.amazon.com.br/dp/B0779BRVVS",
+              "category": "Ferramentas e Materiais de Construção",
+              "price": "R$ 23,39",
+              "rank": "#3",
+              "rating": "4.7",
+              "reviews": "23.378",
+              "note": "Number 3 in Ferramentas e Materiais de Construção, behind two electrical WAP machines. 24 mm x 2 m permanent double-sided tape, rated up to 5 kg per 20 cm. 3M is a major brand, but this is a standard OEM tape form, close to the US mounting-tape pick.",
+              "search": "强力双面胶 24mm 2m",
+              "certification": "Clean",
+              "why": "Finished adhesive tape, not an aerosol or listed dangerous good, and not an electrical product",
+              "asin": "B0779BRVVS",
+              "image": {
+                "file": "double-tape.jpg",
+                "width": 1500,
+                "height": 1500,
+                "alt": "Scotch 3M heavy-duty double-sided mounting tape, 24 mm by 2 m"
+              }
+            },
+            {
+              "id": "chamex-paper",
+              "name": "Chamex A4 copy paper, 75 g, 500 sheets",
+              "url": "https://www.amazon.com.br/dp/B01CZXF4XW",
+              "category": "Papelaria e Escritório",
+              "price": "R$ 32,90",
+              "rank": "#2",
+              "rating": "4.9",
+              "reviews": "38.284",
+              "note": "Number 2 in Papelaria e Escritório, with 38.284 reviews. Standard A4 75 g 500-sheet ream. Chamex is a Brazilian paper brand; the form is ordinary copy paper a mill or converter can supply.",
+              "search": "A4复印纸 75g 500张",
+              "certification": "Clean",
+              "why": "Ordinary copy paper; no Inmetro school-article or chemical regime in this form",
+              "asin": "B01CZXF4XW",
+              "image": {
+                "file": "chamex-paper.jpg",
+                "width": 2000,
+                "height": 2000,
+                "alt": "Chamex A4 75-gram copy paper, 500-sheet ream"
+              }
+            },
+            {
+              "id": "pentel-energel",
+              "name": "Pentel Energel X 0.7 mm black retractable gel pen",
+              "url": "https://www.amazon.com.br/dp/B077Q2T1BR",
+              "category": "Papelaria e Escritório",
+              "price": "R$ 10,00",
+              "rank": "#3",
+              "rating": "4.8",
+              "reviews": "10.122",
+              "note": "Number 3 in Papelaria. A single black 0.7 mm retractable gel pen (SM/BL107-AN), listed as an office pen rather than a children's school set.",
+              "search": "按动中性笔 0.7mm 黑色",
+              "certification": "Clean",
+              "why": "Adult office gel pen; not a children's school set and not an art-material kids kit",
+              "asin": "B077Q2T1BR",
+              "image": {
+                "file": "pentel-energel.jpg",
+                "width": 1000,
+                "height": 999,
+                "alt": "Pentel Energel X 0.7 mm black retractable gel pen"
+              }
+            },
+            {
+              "id": "souza-canvas",
+              "name": "Souza & Cia 20x30 cm painting canvas, white",
+              "url": "https://www.amazon.com.br/dp/B0778SGJ2N",
+              "category": "Papelaria e Escritório",
+              "price": "R$ 16,50",
+              "rank": "#10",
+              "rating": "4.8",
+              "reviews": "5.895",
+              "note": "Number 10 in Papelaria, and #2 in Materiais de Arte e de Artesanato, at the same R$ 16,50. A blank 20x30 cm stretched canvas. Artist material, not a children's toy listing.",
+              "search": "油画布框 20x30cm 空白",
+              "certification": "Clean",
+              "why": "Blank artist canvas; not marketed as a children's toy on this listing",
+              "asin": "B0778SGJ2N",
+              "image": {
+                "file": "souza-canvas.jpg",
+                "width": 1842,
+                "height": 2560,
+                "alt": "White 20 by 30 cm stretched painting canvas from Souza e Cia"
+              }
+            },
+            {
+              "id": "canson-pad",
+              "name": "Canson A4 drawing pad, 140 g/m², 20 sheets, white",
+              "url": "https://www.amazon.com.br/dp/B077J11968",
+              "category": "Papelaria e Escritório",
+              "price": "R$ 13,50",
+              "rank": "#11",
+              "rating": "4.9",
+              "reviews": "6.986",
+              "note": "Number 11 in Papelaria, and #3 in Materiais de Arte, at the same R$ 13,50. Canson drawing pad, 140 g/m², 20 white A4 sheets, SKU 66667070.",
+              "search": "素描本 A4 140g 20张",
+              "certification": "Clean",
+              "why": "Artist drawing paper; not a children's toy or a regulated school article in this form",
+              "asin": "B077J11968",
+              "image": {
+                "file": "canson-pad.jpg",
+                "width": 2000,
+                "height": 2000,
+                "alt": "Canson A4 140 g drawing pad, 20 white sheets"
+              }
+            },
+            {
+              "id": "petlike-pads",
+              "name": "Petlike Ultrapads lavender dog pee pads, 80x60 cm, 30-pack",
+              "url": "https://www.amazon.com.br/dp/B07PZWDZT9",
+              "category": "Pet Shop",
+              "price": "R$ 50,10",
+              "rank": "#10",
+              "rating": "4.4",
+              "reviews": "8.749",
+              "note": "Number 10 in Pet Shop, the first non-food, non-drug item on a list otherwise packed with flea treatments, cat food, and litter. 30 unscented-style absorbent pads, 80x60 cm, with a lavender aroma claim. Closest Brazil parallel to the US poop-bag pick.",
+              "search": "宠物尿垫 80x60 30片",
+              "certification": "Clean",
+              "why": "Absorbent pet pads, not a MAPA feed, veterinary drug, or pesticide",
+              "asin": "B07PZWDZT9",
+              "image": {
+                "file": "petlike-pads.jpg",
+                "width": 1600,
+                "height": 1600,
+                "alt": "Petlike Ultrapads lavender dog pee pads, 30-count pack"
+              }
+            },
+            {
+              "id": "scotch-brite",
+              "name": "Scotch-Brite non-scratch sponges, 3-pack, blue",
+              "url": "https://www.amazon.com.br/dp/B07X4TSWJT",
+              "category": "Casa",
+              "price": "R$ 6,90",
+              "rank": "#17",
+              "rating": "4.9",
+              "reviews": "4.192",
+              "note": "Number 17 in Casa, one of the few non-chemical, non-electrical items in that parent top 30. Blue non-scratch sponges, 3-pack, a 3M Scotch-Brite branded commodity.",
+              "search": "不伤锅海绵擦 3片",
+              "certification": "Clean",
+              "why": "Finished cleaning sponge, not a chemical cleaner, disinfectant, or electrical good",
+              "asin": "B07X4TSWJT",
+              "image": {
+                "file": "scotch-brite.jpg",
+                "width": 1247,
+                "height": 2560,
+                "alt": "Scotch-Brite blue non-scratch sponges, 3-pack"
+              }
+            },
+            {
+              "id": "saca-areia",
+              "name": "Mor Saca-Areia beach sand remover",
+              "url": "https://www.amazon.com.br/dp/B099SBCJBK",
+              "category": "Esporte",
+              "price": "R$ 20,21",
+              "rank": "#8",
+              "rating": "4.5",
+              "reviews": "2.831",
+              "note": "Number 8 in Esporte. A small Mor-branded beach tool for getting sand off feet or gear. Simple molded plastic, easy to ship, sitting between a tent and a volleyball in the sports list.",
+              "search": "沙滩去沙器 脚踩",
+              "certification": "Clean",
+              "why": "Simple plastic beach tool; no electrical parts and not a children's toy listing",
+              "asin": "B099SBCJBK",
+              "image": {
+                "file": "saca-areia.jpg",
+                "width": 1000,
+                "height": 1000,
+                "alt": "Mor Saca-Areia plastic beach sand-removal tool"
+              }
+            },
+            {
+              "id": "hose-holder",
+              "name": "Tramontina fixed wall holder for 25–30 m garden hoses",
+              "url": "https://www.amazon.com.br/dp/B076M7RSK1",
+              "category": "Jardim e Piscina",
+              "price": "R$ 15,55",
+              "rank": "#28",
+              "rating": "4.7",
+              "reviews": "7.057",
+              "note": "Number 28 in Jardim e Piscina. A compact wall-mounted hose hanger for 25–30 m hoses. Hardware, not the bulky hose itself. 7.057 reviews.",
+              "search": "水管壁挂支架 花园",
+              "certification": "Clean",
+              "why": "Plastic or metal hose bracket; no electrical or pressure-washer parts",
+              "asin": "B076M7RSK1",
+              "image": {
+                "file": "hose-holder.jpg",
+                "width": 1000,
+                "height": 750,
+                "alt": "Tramontina wall-mounted holder for a garden hose"
+              }
+            },
+            {
+              "id": "sticky-notes",
+              "name": "Tris sticky notes, 100-sheet multicolor pad",
+              "url": "https://www.amazon.com.br/dp/B0791LY2TH",
+              "category": "Papelaria e Escritório",
+              "price": "R$ 4,90",
+              "rank": "#24",
+              "rating": "4.7",
+              "reviews": "2.179",
+              "note": "Number 24 in Papelaria. A 100-sheet multicolor sticky-note pad (barcode 7897476677446 in the listing title). A classic low-price office consumable.",
+              "search": "便利贴 彩色 100张",
+              "certification": "Clean",
+              "why": "Paper sticky notes; ordinary office stationery, not a children's school kit",
+              "asin": "B0791LY2TH",
+              "image": {
+                "file": "sticky-notes.jpg",
+                "width": 1000,
+                "height": 1000,
+                "alt": "Tris 100-sheet multicolor sticky-note pad"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
