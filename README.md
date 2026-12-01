@@ -2,7 +2,9 @@
 
 Public weekly briefing for Abel Chang's Amazon sourcing team. Teammates open a static page in the browser. There is no sign-in and no app.
 
-After this repo's Pages workflow runs on `main`, the site is:
+The deploy workflow is `.github/workflows/pages.yml`. It runs when `main` changes: it checks `data/report.json`, then publishes the static files.
+
+In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. After that workflow runs, the site is:
 
 https://changzer.github.io/amazon-sourcing-report/
 
