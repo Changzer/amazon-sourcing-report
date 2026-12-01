@@ -1,0 +1,421 @@
+{
+  "title": "Amazon sourcing report",
+  "author": "Abel Chang",
+  "nextUpdate": "The next planned update is Monday, Dec 7, 2026.",
+  "categoryShort": {
+    "Cell Phones & Accessories": "Cell Phones",
+    "Home & Kitchen": "Home",
+    "Kitchen & Dining": "Kitchen",
+    "Tools & Home Improvement": "Tools",
+    "Office Products": "Office",
+    "Pet Supplies": "Pet Supplies",
+    "Beauty & Personal Care": "Beauty",
+    "Sports & Outdoors": "Sports",
+    "Arts, Crafts & Sewing": "Arts & Crafts",
+    "Automotive": "Automotive",
+    "Patio, Lawn & Garden": "Patio & Garden"
+  },
+  "markets": [
+    {
+      "id": "us",
+      "label": "Amazon US",
+      "domain": "amazon.com",
+      "currency": "USD",
+      "coverage": [
+        "Movers & Shakers could not be read in any of the covered categories. On Nov 30, twelve category pages plus all-categories showed that no movers and shakers were available. Six of them, opened in a browser, showed the same message.",
+        "A direct Cell Phone Accessories browse-node URL loaded as \"Best undefined\" with no products. The parent Cell Phones & Accessories Best Sellers list was used instead.",
+        "A Beauty Tools & Accessories URL resolved to Best Sellers in Skin Care Products, not tools such as brushes or mirrors.",
+        "Toys & Games, and most of Patio, Lawn & Garden and Pet Supplies, were readable but did not offer many generic small-goods picks in the top 30. Those gaps are about mix, not a failed fetch."
+      ],
+      "sourceLists": [
+        {
+          "title": "Best Sellers in Home & Kitchen",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Home-Kitchen/zgbs/home-garden"
+        },
+        {
+          "title": "Best Sellers in Kitchen & Dining",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Kitchen-Dining/zgbs/kitchen"
+        },
+        {
+          "title": "Best Sellers in Tools & Home Improvement",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Tools-Home-Improvement/zgbs/hi"
+        },
+        {
+          "title": "Best Sellers in Office Products",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Office-Products/zgbs/office-products"
+        },
+        {
+          "title": "Best Sellers in Pet Supplies",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Pet-Supplies/zgbs/pet-supplies"
+        },
+        {
+          "title": "Best Sellers in Beauty & Personal Care",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Beauty/zgbs/beauty"
+        },
+        {
+          "title": "Best Sellers in Sports & Outdoors",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Sports-Outdoors/zgbs/sporting-goods"
+        },
+        {
+          "title": "Best Sellers in Toys & Games",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Toys-Games/zgbs/toys-and-games"
+        },
+        {
+          "title": "Best Sellers in Arts, Crafts & Sewing",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Arts-Crafts-Sewing/zgbs/arts-crafts"
+        },
+        {
+          "title": "Best Sellers in Cell Phones & Accessories",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Cell-Phones-Accessories/zgbs/wireless"
+        },
+        {
+          "title": "Best Sellers in Automotive",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Automotive/zgbs/automotive"
+        },
+        {
+          "title": "Best Sellers in Patio, Lawn & Garden",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/Best-Sellers-Patio-Lawn-Garden/zgbs/lawn-garden"
+        },
+        {
+          "title": "Movers & Shakers (all categories)",
+          "site": "amazon.com",
+          "href": "https://www.amazon.com/gp/movers-and-shakers"
+        }
+      ],
+      "editions": [
+        {
+          "date": "2026-11-30",
+          "label": "Nov 30, 2026 · Cyber Monday",
+          "captured": "Nov 30, 2026, about 9:56 AM Asia/Seoul",
+          "screening": {
+            "reviewed": 25,
+            "published": 10,
+            "screenedOut": 15,
+            "screenedOutBreakdown": {
+              "light": 11,
+              "needsCertification": 4
+            }
+          },
+          "highlights": [
+            "Captured Nov 30, 2026, about 9:56 AM Asia/Seoul, from public amazon.com Best Sellers. The Nov 29 snapshot was taken the afternoon before, so this covers about one day of Cyber Monday trading, not a full week.",
+            "Gift language and holiday decor are elevated this week. Do not treat it as a normal January baseline.",
+            "Ailun's iPhone 18 Pro / 17 Pro glass 3-pack is still #1 in Cell Phones & Accessories, now at 1,148,296 reviews.",
+            "Eight Clean picks are new versus Nov 29: velvet ribbon, car cup-holder coasters, headrest hooks, all-purpose scissors, velvet hangers, a car escape tool, silicone oven mitts, and the 50-pack of landscape staples. The 25-pack of FEED GARDEN staples left the garden top 30, and the 50-pack took that spot.",
+            "HydroJug, Stanley, and Owala still hold #1–#3 in Home & Kitchen and Kitchen & Dining. Those listings are branded and are not in this catalog."
+          ],
+          "picks": [
+            {
+              "id": "ailun-glass",
+              "name": "Ailun 3-pack tempered glass for iPhone 18 Pro / 17 Pro",
+              "url": "https://www.amazon.com/dp/B0FDQKL8JZ",
+              "category": "Cell Phones & Accessories",
+              "price": "$6.98",
+              "rank": "#1",
+              "rating": "4.6",
+              "reviews": "1,148,296",
+              "note": "Still #1 in the category. Glass screen protectors with an alignment frame; aluminosilicate or soda-lime glass, silicone adhesive, plastic tray. Screen and camera-lens protector combos for iPhone 18 fill several other top-15 slots.",
+              "search": "iPhone 18 Pro 钢化膜 定位框",
+              "certification": "Clean",
+              "why": "Adult phone glass; no FCC, FDA, battery, DG, or CPC",
+              "asin": "B0FDQKL8JZ",
+              "image": {
+                "file": "ailun-glass.jpg",
+                "width": 1481,
+                "height": 1500,
+                "alt": "Ailun 3-pack tempered glass screen protectors for iPhone 18 Pro and 17 Pro, with an alignment frame"
+              }
+            },
+            {
+              "id": "poop-bags",
+              "name": "Amazon Basics dog poop bags, 300 count",
+              "url": "https://www.amazon.com/dp/B00NABTC8M",
+              "category": "Pet Supplies",
+              "price": "$7.83",
+              "rank": "#10",
+              "rating": "4.8",
+              "reviews": "246,983",
+              "note": "Unscented PE waste bags on rolls with a dispenser and leash clip. Earth Rated's 270-bag refill is #6 at $12.74. A pure film-blowing and printing item.",
+              "search": "宠物拾便袋 300只 带分配器",
+              "certification": "Clean",
+              "why": "Plain PE waste bags; avoid biodegradable/compostable or antimicrobial claims",
+              "asin": "B00NABTC8M",
+              "image": {
+                "file": "poop-bags.jpg",
+                "width": 1500,
+                "height": 823,
+                "alt": "Amazon Basics unscented dog poop bags, 300 count, with a dispenser and leash clip"
+              }
+            },
+            {
+              "id": "landscape-staples-50",
+              "name": "FEED GARDEN 6-inch landscape staples, 50-pack",
+              "url": "https://www.amazon.com/dp/B07Z1SH6B5",
+              "category": "Patio, Lawn & Garden",
+              "price": "$12.99",
+              "rank": "#16",
+              "rating": "4.7",
+              "reviews": "11,900",
+              "note": "Galvanized 11-gauge U-shaped garden stakes. The 50-pack has replaced last snapshot's 25-pack in the garden top 30.",
+              "search": "园艺地钉 U型 6英寸 镀锌 50支",
+              "certification": "Clean",
+              "why": "No product certs. As a steel article it may owe Section 232 steel duties on top of Section 301",
+              "asin": "B07Z1SH6B5",
+              "duty": "Section 232",
+              "image": {
+                "file": "landscape-staples.jpg",
+                "width": 1494,
+                "height": 1500,
+                "alt": "FEED GARDEN 6-inch galvanized U-shaped landscape staples"
+              }
+            },
+            {
+              "id": "velvet-ribbon",
+              "name": "Burgundy velvet ribbon, 1 in x 10 yards",
+              "url": "https://www.amazon.com/dp/B0FH4XMG94",
+              "category": "Arts, Crafts & Sewing",
+              "price": "$7.19",
+              "rank": "#2",
+              "rating": "4.6",
+              "reviews": "809",
+              "note": "New this week. Burgundy velvet Christmas-tree ribbon holds three of the top 10 in Arts & Crafts (#2 at $7.19, #7 at $6.79, #9 at $5.94). Polyester velvet on a paper spool. Very seasonal: the window closes by mid-December. The list shows the brand as Tsorode; the link was matched by title.",
+              "search": "丝绒丝带 酒红色 2.5cm 圣诞树",
+              "certification": "Clean",
+              "why": "Ribbon and trim fall outside FTC fiber labeling; no product certs",
+              "asin": "B0FH4XMG94",
+              "image": {
+                "file": "velvet-ribbon.jpg",
+                "width": 1500,
+                "height": 1497,
+                "alt": "Burgundy velvet Christmas-tree ribbon on a spool, 1 inch by 10 yards"
+              }
+            },
+            {
+              "id": "cup-coasters",
+              "name": "SINGARO silicone car cup-holder coasters",
+              "url": "https://www.amazon.com/dp/B0CWQ8QMKT",
+              "category": "Automotive",
+              "price": "$5.59",
+              "rank": "#25",
+              "rating": "4.6",
+              "reviews": "14,347",
+              "note": "New pick. Non-slip silicone inserts for car cup holders, sold in sets. Molded silicone; easy color and size variants.",
+              "search": "汽车杯垫 硅胶 防滑 杯槽垫",
+              "certification": "Clean",
+              "why": "Plain silicone car accessory; not sold as food-contact; no certs",
+              "asin": "B0CWQ8QMKT",
+              "image": {
+                "file": "cup-coasters.jpg",
+                "width": 1500,
+                "height": 1355,
+                "alt": "SINGARO silicone car cup-holder coasters"
+              }
+            },
+            {
+              "id": "headrest-hooks",
+              "name": "2-pack universal car-seat headrest hooks",
+              "url": "https://www.amazon.com/s?k=2+Pack+Universal+Car+Seat+Hooks+for+Headrest",
+              "category": "Automotive",
+              "price": "$1.39",
+              "rank": "#12",
+              "rating": "4.2",
+              "reviews": "450",
+              "note": "New pick. Plastic hooks that clip onto headrest posts to hang bags. PP or ABS injection molding. The very low price and review count suggest a newer or promoted listing. The link is an Amazon search, because the exact listing could not be matched.",
+              "search": "汽车座椅后背挂钩 头枕挂钩",
+              "certification": "Clean",
+              "why": "Plain plastic hook; no certs"
+            },
+            {
+              "id": "scissors",
+              "name": "iBayam 8.5-inch all-purpose scissors",
+              "url": "https://www.amazon.com/dp/B07YDDX4JL",
+              "category": "Arts, Crafts & Sewing",
+              "price": "$7.67",
+              "rank": "#27",
+              "rating": "4.8",
+              "reviews": "88,033",
+              "note": "New pick. Office and craft scissors, usually sold as multipacks. Stainless blades with PP/TPR soft-grip handles.",
+              "search": "办公剪刀 8.5寸 不锈钢 软柄",
+              "certification": "Clean",
+              "why": "Adult office scissors; kitchen/food claims would add FDA food-contact, kids' marketing would add a CPC",
+              "asin": "B07YDDX4JL",
+              "image": {
+                "file": "scissors.jpg",
+                "width": 1290,
+                "height": 1500,
+                "alt": "iBayam 8.5-inch all-purpose scissors with soft-grip handles"
+              }
+            },
+            {
+              "id": "velvet-hangers",
+              "name": "Amazon Basics slim velvet hangers, 30-pack",
+              "url": "https://www.amazon.com/dp/B00FXNABPI",
+              "category": "Home & Kitchen",
+              "price": "$12.88",
+              "rank": "#25",
+              "rating": "4.8",
+              "reviews": "240,145",
+              "note": "New pick. Non-slip flocked hangers. ABS or PP body with nylon flocking and a chrome-plated steel hook. Bulkier than most picks, but it nests flat.",
+              "search": "植绒衣架 防滑 无痕 30个",
+              "certification": "Clean",
+              "why": "No product certs; check whether the steel hook draws Section 232 derivative duties",
+              "asin": "B00FXNABPI",
+              "duty": "Section 232",
+              "image": {
+                "file": "velvet-hangers.jpg",
+                "width": 1500,
+                "height": 835,
+                "alt": "Amazon Basics slim flocked velvet hangers, 30-pack"
+              }
+            },
+            {
+              "id": "escape-tool",
+              "name": "Amazon Basics car emergency escape tool",
+              "url": "https://www.amazon.com/dp/B073JCMTW2",
+              "category": "Automotive",
+              "price": "$7.53",
+              "rank": "#21",
+              "rating": "4.8",
+              "reviews": "36,567",
+              "note": "New pick. Window breaker and seatbelt cutter with a mounting bracket. ABS body, hardened steel or tungsten tip, small recessed blade.",
+              "search": "安全锤 破窗器 割安全带",
+              "certification": "Clean",
+              "why": "Manual tool; no certs. Avoid claiming compliance with safety standards you can't document",
+              "asin": "B073JCMTW2",
+              "image": {
+                "file": "escape-tool.jpg",
+                "width": 1500,
+                "height": 1429,
+                "alt": "Amazon Basics car emergency escape tool, a window breaker and seatbelt cutter"
+              }
+            },
+            {
+              "id": "oven-mitts",
+              "name": "KitchenAid ribbed silicone oven mitts, 2-pack",
+              "url": "https://www.amazon.com/dp/B08J8GZXKZ",
+              "category": "Kitchen & Dining",
+              "price": "$11.49",
+              "rank": "#5",
+              "rating": "4.7",
+              "reviews": "14,641",
+              "note": "New pick. The listing is branded, but silicone oven mitts are a standard Dongguan / Yangjiang item; the matching pot-holder 2-pack is #21 at $8.10. Molded silicone, sometimes with a cotton lining.",
+              "search": "硅胶隔热手套 加长 防烫",
+              "certification": "Clean",
+              "why": "Heat-protection textile/silicone; not a food-contact article; no certs (add a fiber label if it has a cloth lining)",
+              "asin": "B08J8GZXKZ",
+              "image": {
+                "file": "oven-mitts.jpg",
+                "width": 968,
+                "height": 1500,
+                "alt": "KitchenAid ribbed silicone oven mitts, 2-pack"
+              }
+            }
+          ]
+        },
+        {
+          "date": "2026-11-29",
+          "label": "Nov 29, 2026 · First snapshot",
+          "captured": "Nov 29, 2026, afternoon Asia/Seoul",
+          "screening": {
+            "reviewed": 25,
+            "published": 3,
+            "screenedOut": 22,
+            "screenedOutBreakdown": {
+              "light": 9,
+              "needsCertification": 13
+            }
+          },
+          "highlights": [
+            "Captured Sunday, Nov 29, 2026, in the afternoon, Asia/Seoul time. Prices are USD as shown on the US site. Ranks are the position on that category Best Sellers list, not Amazon's overall sales rank.",
+            "Insulated tumblers and bottles led Home & Kitchen and Kitchen & Dining (HydroJug, Stanley, and Owala). They are branded listings and are not in this catalog. iPhone 18 accessories dominated Cell Phones & Accessories."
+          ],
+          "picks": [
+            {
+              "id": "ailun-glass",
+              "name": "Ailun 3-pack tempered glass for iPhone 18 Pro / 17 Pro",
+              "url": "https://www.amazon.com/dp/B0FDQKL8JZ",
+              "category": "Cell Phones & Accessories",
+              "price": "$6.98",
+              "rank": "#1",
+              "rating": "4.6",
+              "reviews": "1,148,251",
+              "note": "Tempered-glass screen protectors for the 6.3-inch iPhone 18 Pro / 17 Pro, sold as a 3-pack with an alignment frame. Soda-lime or aluminosilicate glass, silicone adhesive, plastic tray. The review count is huge and likely accumulated across prior iPhone generations on the same listing lineage.",
+              "search": "iPhone 18 Pro 钢化膜 定位框",
+              "certification": "Clean",
+              "why": "Adult phone glass; no FCC, FDA, battery, DG, or CPC",
+              "asin": "B0FDQKL8JZ",
+              "image": {
+                "file": "ailun-glass.jpg",
+                "width": 1481,
+                "height": 1500,
+                "alt": "Ailun 3-pack tempered glass screen protectors for iPhone 18 Pro and 17 Pro, with an alignment frame"
+              }
+            },
+            {
+              "id": "poop-bags",
+              "name": "Amazon Basics dog poop bags, 300 count",
+              "url": "https://www.amazon.com/dp/B00NABTC8M",
+              "category": "Pet Supplies",
+              "price": "$7.83",
+              "rank": "#10",
+              "rating": "4.8",
+              "reviews": "246,926",
+              "note": "Unscented leak-proof dog waste bags with a dispenser and leash clip, 300 count. HDPE or similar film plus a small plastic dispenser. Earth Rated's 270-bag listing is #6 at $12.74 with 249,328 reviews — the generic refill-roll form is the sourcing target. Pet food, treats, and litter otherwise dominate this category's top 30.",
+              "search": "宠物垃圾袋 带分配器 300只",
+              "certification": "Clean",
+              "why": "Plain PE waste bags; avoid biodegradability or pesticide claims",
+              "asin": "B00NABTC8M",
+              "image": {
+                "file": "poop-bags.jpg",
+                "width": 1500,
+                "height": 823,
+                "alt": "Amazon Basics unscented dog poop bags, 300 count, with a dispenser and leash clip"
+              }
+            },
+            {
+              "id": "landscape-staples-25",
+              "name": "FEED GARDEN 6-inch landscape staples, 25-pack",
+              "url": "https://www.amazon.com/dp/B0CPPNRSFH",
+              "category": "Patio, Lawn & Garden",
+              "price": "$7.99",
+              "rank": "#28",
+              "rating": "4.7",
+              "reviews": "11,895",
+              "note": "6-inch galvanized U-shaped garden stakes, 25-pack, 11 gauge, for weed barrier and yard fabric. Galvanized steel wire. One of the few small, easy-to-ship hardware items in this week's garden top 30, which is otherwise heavy on pest-control chemicals and larger tools.",
+              "search": "园艺地钉 U型 6英寸 镀锌",
+              "certification": "Clean",
+              "why": "Galvanized steel hardware; no product certs. May also owe Section 232 steel duties on top of ordinary Section 301",
+              "asin": "B0CPPNRSFH",
+              "duty": "Section 232"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "br",
+      "label": "Amazon Brazil",
+      "domain": "amazon.com.br",
+      "currency": "BRL",
+      "agencies": [
+        "Inmetro",
+        "ANVISA",
+        "ANATEL",
+        "MAPA"
+      ],
+      "pendingNote": "The first Brazil snapshot is scheduled for the next Monday run.",
+      "editions": []
+    }
+  ]
+}

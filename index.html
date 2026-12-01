@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazon sourcing report · Abel Chang</title>
+  <meta name="description" content="Abel Chang's weekly Amazon sourcing report. Clean picks only: products that ship from China on an ordinary commercial invoice and packing list. Amazon US and Amazon Brazil.">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#report">Skip to the report</a>
+  <header class="mast">
+    <div class="wrap">
+      <p class="eyebrow">
+        <span>Abel Chang</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Weekly sourcing brief</span>
+      </p>
+      <h1>Amazon sourcing report</h1>
+      <p class="deck">Small goods from public Amazon Best Sellers that can leave China with an ordinary commercial invoice and packing list. No certification, and no special export documents.</p>
+    </div>
+  </header>
+  <div class="wrap controls" id="controls"></div>
+  <main class="wrap" id="report" tabindex="-1" aria-live="polite">
+    <p class="loading">Loading the report…</p>
+  </main>
+  <footer class="colophon">
+    <div class="wrap">
+      <h2>About this screen</h2>
+      <p>Clean means ordinary commercial documents only: a commercial invoice and a packing list. This catalog does not list products that need an MSDS or SDS, dangerous-goods paperwork, UN38.3, or a certification such as FDA, FCC, UL, or CPSC. When in doubt, the item is left out.</p>
+      <p>The same rule applies to Amazon US and Amazon Brazil. Brazil's import screen is stricter (Inmetro, ANVISA, ANATEL, MAPA, and similar).</p>
+      <p>This is a practical screen, not legal advice. Confirm the documents, HTS codes, and duties with a freight forwarder or customs broker before you ship. Amazon may still ask for its own papers, such as test reports or safety data, even when the law does not require them.</p>
+      <p>Nearly all of these Chinese-origin goods already pay Section 301 tariffs. A published pick calls out Section 232 only when the snapshot says that steel article may owe it. Country-of-origin marking is assumed and does not, by itself, put an item in this catalog.</p>
+      <p>Search terms are starting points for 1688 or Yiwu, not a claim that a specific factory already makes the Amazon listing. Product photos are files in this repository. They are not loaded from Amazon.</p>
+      <p id="next-update"></p>
+      <p><a href="https://github.com/Changzer/amazon-sourcing-report">Changzer/amazon-sourcing-report</a></p>
+    </div>
+  </footer>
+  <script src="js/report.js" defer></script>
+  <noscript>
+    <p class="wrap noscript">This page reads the catalog from data/report.json and needs JavaScript. The screen above still applies: Clean picks only, and Brazil is stricter than the United States.</p>
+  </noscript>
+</body>
+</html>
