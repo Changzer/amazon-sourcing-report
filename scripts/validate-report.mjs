@@ -44,17 +44,25 @@ const shipped = {
   },
 };
 
-if (!Array.isArray(report.markets) || report.markets.length < 2) {
-  fail("markets must include US and Brazil");
+if (!Array.isArray(report.markets) || report.markets.length < 3) {
+  fail("markets must include US, Brazil, and Mercado Livre");
 }
 
 const us = report.markets.find((market) => market.id === "us");
 const br = report.markets.find((market) => market.id === "br");
+const ml = report.markets.find((market) => market.id === "ml-br");
 if (!us) fail("missing us market");
 if (!br) fail("missing br market");
+if (!ml) fail("missing ml-br market");
 
 if (us) checkMarket(us);
 if (br) checkMarket(br);
+if (ml) checkMarket(ml);
+if (ml && ml.label !== "Mercado Livre") fail("ml-br label must be Mercado Livre");
+if (ml && (!Array.isArray(ml.editions) || ml.editions.length === 0)) fail("ml-br needs an edition");
+if (ml && (typeof ml.screeningMethod !== "string" || !ml.screeningMethod.trim())) {
+  fail("ml-br needs a screeningMethod");
+}
 
 if (br) {
   if (!Array.isArray(br.editions)) {
@@ -164,6 +172,30 @@ function checkPick(market, where, pick) {
     const asin = pick.url.match(/\/dp\/([A-Z0-9]{10})(?:[/?]|$)/);
     if (asin && pick.asin !== asin[1]) fail(label + " asin does not match the url");
     if (!asin && pick.asin) fail(label + " has an asin without a product url");
+  }
+  if (pick.asin === null) {
+    if (typeof pick.mlb !== "string" || !/^MLB\d+$/.test(pick.mlb)) {
+      fail(label + " needs an MLB item id when asin is null");
+    }
+  } else if (pick.mlb != null && (typeof pick.mlb !== "string" || !/^MLB\d+$/.test(pick.mlb))) {
+    fail(label + " mlb is not an MLB item id");
+  }
+  if (pick.reviews === null) {
+    if (typeof pick.sold !== "string" || !pick.sold.trim()) {
+      fail(label + " needs a sold count when reviews is null");
+    }
+  } else if (pick.sold != null && typeof pick.sold !== "string") {
+    fail(label + " sold must be text");
+  }
+  if (pick.ncm != null && !/^\d{4}\.\d{2}\.\d{2}$/.test(pick.ncm)) fail(label + " ncm is not 0000.00.00");
+  if (pick.ncmSource != null && pick.ncmSource !== "inferred" && pick.ncmSource !== "listing") {
+    fail(label + " ncmSource must be inferred or listing");
+  }
+  if (pick.adminTreatment != null && (typeof pick.adminTreatment !== "string" || !pick.adminTreatment.trim())) {
+    fail(label + " adminTreatment must be text");
+  }
+  if (pick.originalTitle != null && (typeof pick.originalTitle !== "string" || !pick.originalTitle.trim())) {
+    fail(label + " originalTitle must be text");
   }
   if (pick.duty && !String(pick.why).includes("Section 232")) {
     fail(label + " duty flag is not supported by why");

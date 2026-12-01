@@ -270,10 +270,23 @@
     const parts = [];
     if (pick.price) parts.push(pick.price);
     if (pick.rating && pick.reviews) parts.push(pick.rating + " · " + pick.reviews + " reviews");
+    else if (pick.rating && pick.sold) parts.push(pick.rating + " · " + pick.sold);
+    else if (pick.sold) parts.push(pick.sold);
     else if (pick.rating) parts.push(pick.rating);
     else if (pick.reviews) parts.push(pick.reviews + " reviews");
     if (pick.asin) parts.push("ASIN " + pick.asin);
+    else if (pick.mlb) parts.push(pick.mlb);
     return parts.join(" · ");
+  }
+
+  function listingLabel(url, market) {
+    const search = url.pathname === "/s" || url.pathname.startsWith("/s/");
+    if (search) return "Amazon search";
+    if (market.id === "ml-br" || (market.domain && market.domain.indexOf("mercadolivre") !== -1)) {
+      return "Mercado Livre listing";
+    }
+    if (market.domain && market.domain.indexOf("amazon") !== -1) return "Amazon listing";
+    return "Listing";
   }
 
   function copyButton(text) {
@@ -296,7 +309,6 @@
     if (!pick.url) return null;
     const url = amazonUrl(pick.url, market);
     if (!url) return null;
-    const search = url.pathname === "/s" || url.pathname.startsWith("/s/");
     return h(
       "p",
       { class: "listing" },
@@ -304,7 +316,7 @@
         href: url.href,
         target: "_blank",
         rel: "noopener noreferrer",
-        text: search ? "Amazon search" : "Amazon listing",
+        text: listingLabel(url, market),
       }),
     );
   }
@@ -321,6 +333,20 @@
     const line = metrics(pick);
     if (line) body.append(h("p", { class: "metrics", text: line }));
     if (pick.duty) body.append(h("p", { class: "tags" }, h("span", { class: "tag", text: pick.duty })));
+    if (pick.originalTitle) {
+      body.append(
+        h("p", { class: "note" }, h("span", { class: "field-label", text: "Listing title" }), pick.originalTitle),
+      );
+    }
+    if (pick.ncm) {
+      const source = pick.ncmSource ? " · " + pick.ncmSource : "";
+      body.append(h("p", { class: "note" }, h("span", { class: "field-label", text: "NCM" }), pick.ncm + source));
+    }
+    if (pick.adminTreatment) {
+      body.append(
+        h("p", { class: "note" }, h("span", { class: "field-label", text: "Admin treatment" }), pick.adminTreatment),
+      );
+    }
     if (pick.why) {
       body.append(h("p", { class: "why" }, h("span", { class: "field-label", text: "Why it clears" }), pick.why));
     }
@@ -347,25 +373,36 @@
     return h("td", className ? { class: className } : {}, text || "");
   }
 
+  function editionUsesSold(edition) {
+    return edition.picks.some((pick) => pick.sold && (pick.reviews == null || pick.reviews === ""));
+  }
+
+  function editionUsesNcm(edition) {
+    return edition.picks.some((pick) => pick.ncm);
+  }
+
   function renderTable(market, edition) {
+    const sold = editionUsesSold(edition);
+    const ncm = editionUsesNcm(edition);
     const head = h("tr");
-    for (const [label, className] of [
+    const columns = [
       ["Product", ""],
       ["Category", ""],
       ["Price", "num"],
       ["Rank", "num"],
       ["Rating", "num"],
-      ["Reviews", "num"],
+      [sold ? "Sold" : "Reviews", "num"],
       ["1688 / Yiwu", ""],
       ["Extra duty note", ""],
-      ["Link", ""],
-    ]) {
+    ];
+    if (ncm) columns.push(["NCM", ""], ["NCM source", ""], ["Admin treatment", ""]);
+    columns.push(["Link", ""]);
+    for (const [label, className] of columns) {
       head.append(h("th", { scope: "col", class: className || null, text: label }));
     }
     const body = h("tbody");
     for (const pick of edition.picks) {
       const url = pick.url ? amazonUrl(pick.url, market) : null;
-      const search = url && (url.pathname === "/s" || url.pathname.startsWith("/s/"));
       const linkCell = h("td");
       if (url) {
         linkCell.append(
@@ -373,38 +410,36 @@
             href: url.href,
             target: "_blank",
             rel: "noopener noreferrer",
-            text: search ? "Search" : "Listing",
+            text: listingLabel(url, market),
           }),
         );
       }
       const nameCell = h("td");
       nameCell.append(h("a", { href: "#" + anchorId(edition, pick), text: pick.name }));
-      body.append(
-        h(
-          "tr",
-          {},
-          nameCell,
-          cell(pick.category),
-          cell(pick.price, "num"),
-          cell(pick.rank, "num"),
-          cell(pick.rating, "num"),
-          cell(pick.reviews, "num"),
-          cell(pick.search),
-          cell(pick.duty),
-          linkCell,
-        ),
-      );
+      const cells = [
+        nameCell,
+        cell(pick.category),
+        cell(pick.price, "num"),
+        cell(pick.rank, "num"),
+        cell(pick.rating, "num"),
+        cell(sold ? pick.sold : pick.reviews, "num"),
+        cell(pick.search),
+        cell(pick.duty),
+      ];
+      if (ncm) cells.push(cell(pick.ncm), cell(pick.ncmSource), cell(pick.adminTreatment));
+      cells.push(linkCell);
+      body.append(h("tr", {}, ...cells));
     }
-    const table = h("table", {}, h("thead", {}, head), body);
+    const table = h("table", { class: ncm ? "table-ncm" : null }, h("thead", {}, head), body);
+    const caption = ncm
+      ? "NCM source is inferred when the listing did not print a code. Admin treatment is the Siscomex note recorded for that code. Extra duty note is only what this snapshot called out on top of that."
+      : "Section 301 applies to nearly all of these Chinese-origin goods and is not repeated on each row. Extra duty note is only what this snapshot called out on top of that.";
     return h(
       "section",
       { class: "block", id: "table" },
       h("h2", { text: "Comparison table" }),
       h("div", { class: "table-wrap" }, table),
-      h("p", {
-        class: "caption",
-        text: "Section 301 applies to nearly all of these Chinese-origin goods and is not repeated on each row. Extra duty note is only what this snapshot called out on top of that.",
-      }),
+      h("p", { class: "caption", text: caption }),
     );
   }
 
@@ -424,6 +459,17 @@
     );
   }
 
+  function screenNote(market) {
+    if (market.id === "ml-br") {
+      const method = market.screeningMethod ? "Screen: " + market.screeningMethod + ". " : "";
+      return method + "Amazon Brazil's Dec 1 edition used the earlier category and agency screen.";
+    }
+    if (market.id === "br") {
+      return "This Amazon Brazil edition used the category and agency screen. Mercado Livre uses NCM plus Siscomex administrative treatment.";
+    }
+    return "";
+  }
+
   function renderReport() {
     const market = currentMarket();
     const edition = resolveEdition(market);
@@ -437,6 +483,7 @@
     if (edition.captured) bits.push("Captured " + edition.captured + ".");
     if (market.currency) bits.push("Prices in " + market.currency + ".");
     bits.push("Rank is the category Best Sellers position, not an overall sales rank.");
+    const method = screenNote(market);
     const parts = [
       h(
         "header",
@@ -444,6 +491,7 @@
         h("p", { class: "week-flag", text: latest ? "Latest week" : "Earlier snapshot" }),
         h("h2", { class: "edition-title", text: edition.label }),
         h("p", { class: "captured", text: bits.join(" ") }),
+        method ? h("p", { class: "captured", text: method }) : null,
       ),
       h(
         "section",
