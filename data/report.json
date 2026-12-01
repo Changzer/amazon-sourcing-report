@@ -29,7 +29,17 @@
     "Cases e Capas para Celular": "Capas",
     "Organizadores de Roupas e para Guarda-Roupas": "Guarda-roupa",
     "Ganchos, Gancheiras e Penduradores": "Ganchos",
-    "Materiais de Arte e de Artesanato": "Arte"
+    "Materiais de Arte e de Artesanato": "Arte",
+    "Casa, Móveis e Decoração": "Casa",
+    "Ferramentas": "Ferramentas",
+    "Aces. de Carros e Caminhonetes": "Carros",
+    "Esportes e Fitness": "Esportes",
+    "Celulares e Telefones": "Celulares",
+    "Arte, Papelaria e Armarinho": "Papelaria",
+    "Beleza e Cuidado Pessoal": "Beleza",
+    "Brinquedos e Hobbies": "Brinquedos",
+    "Construção": "Construção",
+    "Jardim e Ar Livre": "Jardim"
   },
   "markets": [
     {
@@ -960,6 +970,288 @@
                 "height": 1000,
                 "alt": "Tris 100-sheet multicolor sticky-note pad"
               }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-br",
+      "label": "Mercado Livre",
+      "domain": "mercadolivre.com.br",
+      "currency": "BRL",
+      "screeningMethod": "NCM + Siscomex administrative treatment (tratamento administrativo)",
+      "agencies": [
+        "DECEX",
+        "Inmetro",
+        "ANVISA",
+        "ANATEL",
+        "MAPA",
+        "IBAMA",
+        "Exército (DFPC)"
+      ],
+      "coverage": [
+        "Read from the public mercadolivre.com.br Mais vendidos pages in 11 departments on Dec 1, 2026, about 3:00–3:08 PM Asia/Shanghai: 219 listings, 214 unique. Jardim e Ar Livre showed 19 listings; the other ten showed 20.",
+        "No listing showed an NCM, including the 29 opened detail pages. Every published NCM is inferred from the official NCM table (Resolução Gecex nº 926/2026, vigente em 01/12/2026) and, where one exists, a Receita Federal classification ruling.",
+        "Administrative treatment was checked against the Siscomex table of NCMs under licensing or anuente control (ta-imp-anuenteweb.xlsx, updated 27/11/2026) and the Portal Único agency summary (compilado_ta_anuente_2026.xlsx). The Portal Único simulator is the definitive check and sits behind a captcha, so it was not run.",
+        "Prices are the current price in the page data and may be the Pix or discounted price; they are shown as listed. Mercado Livre shows sold counts, not review counts.",
+        "Celulares e Telefones and Beleza e Cuidado Pessoal were read unfiltered; phones, chargers, perfumes, and cosmetics were screened out. Photos come from the detail-page og:image for five picks; the curtain and seat-cover detail pages were not opened, so those picks have no image."
+      ],
+      "sourceLists": [
+        {
+          "title": "Mais vendidos em Casa, Móveis e Decoração",
+          "site": "mercadolivre.com.br",
+          "href": "https://www.mercadolivre.com.br/mais-vendidos/MLB1574"
+        },
+        {
+          "title": "Mais vendidos em Ferramentas",
+          "site": "mercadolivre.com.br",
+          "href": "https://www.mercadolivre.com.br/mais-vendidos/MLB263532"
+        },
+        {
+          "title": "Mais vendidos em Aces. de Carros e Caminhonetes",
+          "site": "mercadolivre.com.br",
+          "href": "https://www.mercadolivre.com.br/mais-vendidos/MLB1747"
+        },
+        {
+          "title": "Mais vendidos em Pet Shop",
+          "site": "mercadolivre.com.br",
+          "href": "https://www.mercadolivre.com.br/mais-vendidos/MLB1071"
+        },
+        {
+          "title": "Mais vendidos em Esportes e Fitness",
+          "site": "mercadolivre.com.br",
+          "href": "https://www.mercadolivre.com.br/mais-vendidos/MLB1276"
+        },
+        {
+          "title": "Mais vendidos em Celulares e Telefones",
+          "site": "mercadolivre.com.br",
+          "href": "https://www.mercadolivre.com.br/mais-vendidos/MLB1051"
+        },
+        {
+          "title": "Mais vendidos em Arte, Papelaria e Armarinho",
+          "site": "mercadolivre.com.br",
+          "href": "https://www.mercadolivre.com.br/mais-vendidos/MLB1368"
+        },
+        {
+          "title": "Mais vendidos em Beleza e Cuidado Pessoal",
+          "site": "mercadolivre.com.br",
+          "href": "https://www.mercadolivre.com.br/mais-vendidos/MLB1246"
+        },
+        {
+          "title": "Mais vendidos em Brinquedos e Hobbies",
+          "site": "mercadolivre.com.br",
+          "href": "https://www.mercadolivre.com.br/mais-vendidos/MLB1132"
+        },
+        {
+          "title": "Mais vendidos em Construção",
+          "site": "mercadolivre.com.br",
+          "href": "https://www.mercadolivre.com.br/mais-vendidos/MLB1500"
+        },
+        {
+          "title": "Mais vendidos em Jardim e Ar Livre",
+          "site": "mercadolivre.com.br",
+          "href": "https://www.mercadolivre.com.br/mais-vendidos/MLB1621"
+        }
+      ],
+      "editions": [
+        {
+          "date": "2026-12-01",
+          "label": "Dec 1, 2026 · First snapshot",
+          "captured": "Dec 1, 2026, about 3:00–3:08 PM Asia/Shanghai",
+          "screening": {
+            "reviewed": 214,
+            "published": 7,
+            "screenedOut": 207,
+            "screenedOutBreakdown": {
+              "light": 18,
+              "needsCertification": 189
+            }
+          },
+          "highlights": [
+            "First Mercado Livre snapshot and the first edition screened with the NCM method: infer an 8-digit NCM, then check its Siscomex administrative treatment. Items with an ambiguous code or any licence or anuente hook were dropped.",
+            "7 of 214 unique listings passed (3.3%), against 20 of 467 (4.3%) on Amazon Brazil's Dec 1 edition. Mercado Livre's department top 20s are heavier on cordless tools, phones, supplements, cleaners, and branded pet food and drugs.",
+            "Car accessories are the biggest generic signal: car covers hold five and umbrella-type windshield shades four of the Carros top 20, but they were held back because their NCM depends on material (3926.90.90 for all-plastic covers per Cosit 98.610/2019, versus textile headings).",
+            "Published picks are hand tools (12-piece wrench set, #10 Ferramentas, R$ 62,90; Vonder 18 mm cutter, #4 Papelaria, R$ 19,00), packing tape (#2 Papelaria), satin ribbon, a blackout curtain, a nylon pet harness, and Fiat-fit fabric seat covers.",
+            "Packing tape is the one form shared with the Amazon Brazil catalog, which carries a 3M double-sided tape. Mercado Livre's phone department is phones and chargers, so the Amazon glass and case picks have no counterpart here."
+          ],
+          "picks": [
+            {
+              "id": "ml-wrench-set",
+              "name": "12-piece combination wrench set, 6–22 mm",
+              "url": "https://www.mercadolivre.com.br/jogo-de-chave-boca-e-estrela-combinada-12-pcs-aco-6-22-mm-cromada-profissional-tkch12-the-black-tools/p/MLB65763694",
+              "category": "Ferramentas",
+              "price": "R$ 62,90",
+              "rank": "#10",
+              "rating": "4.8",
+              "reviews": null,
+              "sold": "+50mil vendidos",
+              "note": "Chrome-plated steel open/ring spanners, 6–22 mm, on a plastic rack. The Black Tools is a Brazilian private label; the form is a standard Shandong/Hebei hand-tool OEM item. One of three non-powered items in a Ferramentas top 20 dominated by cordless drills and pressure washers.",
+              "search": "两用扳手 12件套 6-22mm 镜面 梅花开口",
+              "certification": "Clean",
+              "why": "Manual steel hand tools; no battery, electrical, Inmetro or ANVISA hook; invoice and packing list only",
+              "asin": null,
+              "mlb": "MLB6280133734",
+              "ncm": "8204.11.00",
+              "ncmSource": "inferred",
+              "adminTreatment": "No licence or anuente for new goods. Only TA row is DECEX non-automatic licensing for used goods (whole chapter 82).",
+              "originalTitle": "Jogo De Chave Boca E Estrela Combinada 12 Pçs Aço 6-22 Mm Cromada Profissional Tkch12 The Black Tools",
+              "image": {
+                "file": "ml-wrench-set.jpg",
+                "width": 1200,
+                "height": 1101,
+                "alt": "The Black Tools 12-piece chrome combination wrench set on a black plastic rack"
+              }
+            },
+            {
+              "id": "ml-packing-tape",
+              "name": "10-pack clear packing tape, 45 mm x 500 m",
+              "url": "https://www.mercadolivre.com.br/kit-10-fita-adesiva-embalagem-durex-caixa-45mm-x-500m-transparente/p/MLB25144306",
+              "category": "Arte, Papelaria e Armarinho",
+              "price": "R$ 74,90",
+              "rank": "#2",
+              "rating": "4.5",
+              "reviews": null,
+              "sold": "+100mil vendidos",
+              "note": "BOPP carton-sealing tape with acrylic adhesive, 10 rolls. A Scotch-branded 4-roll version is #9 in the same list. Keep it to plain BOPP and water-based acrylic adhesive; avoid solvent or hot-melt claims that invite an SDS request.",
+              "search": "透明封箱胶带 45mm 宽 大卷 BOPP",
+              "certification": "Clean",
+              "why": "Finished BOPP tape, not a chemical product or DG; no Brazilian product certificate",
+              "asin": null,
+              "mlb": "MLB3955111740",
+              "ncm": "3919.10.10",
+              "ncmSource": "inferred",
+              "adminTreatment": "No licence for this use. ANVISA destaque 001 applies only to medical/hospital use; DECEX row covers used goods; MAPA lists chapter 39 for monitoring only (no LPCO) in the Portal Único.",
+              "originalTitle": "Kit 10 Fita Adesiva Embalagem Durex Caixa 45mm X 500m Transparente",
+              "image": {
+                "file": "ml-packing-tape.jpg",
+                "width": 1026,
+                "height": 1024,
+                "alt": "Ten rolls of clear packing tape stacked in two columns"
+              }
+            },
+            {
+              "id": "ml-utility-knife",
+              "name": "Vonder ES 218 18 mm snap-off utility knife",
+              "url": "https://www.mercadolivre.com.br/estilete-vonder-es-218-lamina-segmentada-18-mm/p/MLB23873203",
+              "category": "Arte, Papelaria e Armarinho",
+              "price": "R$ 19,00",
+              "rank": "#4",
+              "rating": "4.9",
+              "reviews": null,
+              "sold": "+50mil vendidos",
+              "note": "Heavy-duty 18 mm snap-off cutter with a spare blade, 4.9 stars. Vonder is a Brazilian brand; the cutter itself is a commodity Yangjiang/Ningbo form. R$ 19,00 as shown.",
+              "search": "18mm 美工刀 重型 自锁 壁纸刀 附刀片",
+              "certification": "Clean",
+              "why": "Manual cutting tool; no electrical, battery or certification regime",
+              "asin": null,
+              "mlb": "MLB4067250267",
+              "ncm": "8211.93.90",
+              "ncmSource": "inferred",
+              "adminTreatment": "No licence or anuente for new goods. Only TA row is DECEX licensing for used goods (chapter 82).",
+              "originalTitle": "Estilete Vonder ES 218 Lâmina Segmentada 18 mm",
+              "image": {
+                "file": "ml-utility-knife.jpg",
+                "width": 1200,
+                "height": 1186,
+                "alt": "Vonder ES 218 yellow and black 18 mm snap-off utility knife with a spare blade"
+              }
+            },
+            {
+              "id": "ml-satin-ribbon",
+              "name": "22 mm satin ribbon, 50 m roll, white",
+              "url": "https://www.mercadolivre.com.br/fita-de-cetim-22mm-no05-rolo-50-metros-as-cores-cor-branco/p/MLB75928579",
+              "category": "Arte, Papelaria e Armarinho",
+              "price": "R$ 37,90",
+              "rank": "#17",
+              "rating": "4.9",
+              "reviews": null,
+              "sold": "+1000 vendidos",
+              "note": "Polyester satin ribbon on a 50 m roll, sold in many colours. A craft and gift-wrap staple with a December lift, like the US velvet-ribbon pick.",
+              "search": "涤纶缎带 2.2cm 50米 白色 单面",
+              "certification": "Clean",
+              "why": "Narrow textile trim; fibre-content labelling at most, no import licence",
+              "asin": null,
+              "mlb": "MLB7287685916",
+              "ncm": "5806.32.00",
+              "ncmSource": "inferred",
+              "adminTreatment": "No licence or anuente for new goods. Only TA row is DECEX licensing for used goods (chapter 58).",
+              "originalTitle": "Fita De Cetim 22mm No05 Rolo 50 Metros As Cores Cor Branco",
+              "image": {
+                "file": "ml-satin-ribbon.jpg",
+                "width": 878,
+                "height": 1200,
+                "alt": "Roll of white 22 mm satin ribbon"
+              }
+            },
+            {
+              "id": "ml-blackout-curtain",
+              "name": "4.00 x 2.80 m blackout curtain, thick fabric, black",
+              "url": "https://www.mercadolivre.com.br/cortina-400x280-metros-blackout-blecaute-preto-corta-luz-em-tecido-grosso-para-quarto-e-sala-texfine/p/MLB29473724",
+              "category": "Casa, Móveis e Decoração",
+              "price": "R$ 123,00",
+              "rank": "#7",
+              "rating": "4.7",
+              "reviews": null,
+              "sold": "+10mil vendidos",
+              "note": "Woven polyester blackout panel sold by Texfine. Bulkier than most picks (a 4 m panel), but it folds flat into a polybag. The listing does not state fibre content; woven blackout fabric at this price is polyester.",
+              "search": "全遮光窗帘 成品 加厚 4米宽 2.8米高",
+              "certification": "Clean",
+              "why": "Made-up textile; no electrical parts, chemicals or certification regime",
+              "asin": null,
+              "mlb": "MLB4519151929",
+              "ncm": "6303.92.00",
+              "ncmSource": "inferred",
+              "adminTreatment": "No licence or anuente for new goods. Only TA row is DECEX licensing for used goods (chapter 63). Portuguese fibre-content label under Inmetro textile labelling rules, which is not an import licence.",
+              "originalTitle": "Cortina 4,00x2,80 Metros Blackout Blecaute Preto Corta Luz Em Tecido Grosso Para Quarto E Sala Texfine"
+            },
+            {
+              "id": "ml-dog-harness",
+              "name": "Nylon harness with leash for dogs and cats",
+              "url": "https://www.mercadolivre.com.br/peitoral-ergonomico-promoforce-de-nailon-para-caes-e-gatos-azul-turquesa-l-com-guia-e-faixa-reflexiva/p/MLB77170841",
+              "category": "Pet Shop",
+              "price": "R$ 37,99",
+              "rank": "#18",
+              "rating": "4.8",
+              "reviews": null,
+              "sold": "+500 vendidos",
+              "note": "Vest-style nylon mesh harness with a matching leash, sold in sizes and colours. The only accessory in a Pet Shop top 20 otherwise made up of food, flea drugs, litter, and pee pads.",
+              "search": "宠物胸背带 牵引绳 背心式 透气 狗狗猫咪",
+              "certification": "Clean",
+              "why": "Pet accessory, not MAPA feed or veterinary product; no certification",
+              "asin": null,
+              "mlb": "MLB7401385654",
+              "ncm": "4201.00.90",
+              "ncmSource": "inferred",
+              "adminTreatment": "No licence for this product. IBAMA destaque 001 applies only to articles made from wild animals; DECEX row covers used goods.",
+              "originalTitle": "Peitoral Ergonômico PROMOFORCE de Náilon para Cães e Gatos, Azul-Turquesa L – Com Guia e Faixa",
+              "image": {
+                "file": "ml-dog-harness.jpg",
+                "width": 900,
+                "height": 1200,
+                "alt": "Small dog wearing a turquoise vest harness with leash, beside red and purple colour options"
+              }
+            },
+            {
+              "id": "ml-seat-cover",
+              "name": "Fabric car seat cover set, black, for Fiat Palio, Uno, Siena, Punto",
+              "url": "https://www.mercadolivre.com.br/capa-para-banco-carro-protetora-tecido-palio-uno-siena-punto/up/MLBU3787468884",
+              "category": "Aces. de Carros e Caminhonetes",
+              "price": "R$ 78,90",
+              "rank": "#17",
+              "rating": "4.5",
+              "reviews": null,
+              "sold": "+10mil vendidos",
+              "note": "Fabric seat covers (tecido; fibre not stated) cut for Fiat Palio, Uno, Siena and Punto (1996–2024). Model-specific patterns are routine for Chinese seat-cover factories. No product photo: the detail page was not opened in this run.",
+              "search": "汽车座套 布艺 全包 定制车型 菲亚特",
+              "certification": "Clean",
+              "why": "Passive textile seat cover; Receita ruling Cosit 98.122/2019 classed polyester car seat covers as seat parts (then 9401.90.90, now 9401.99.00 under HS 2022)",
+              "asin": null,
+              "mlb": "MLB6238756380",
+              "ncm": "9401.99.00",
+              "ncmSource": "inferred",
+              "adminTreatment": "No licence for this product. Inmetro destaques under 9401 cover child-restraint and stadium seats only; DECEX row covers used goods.",
+              "originalTitle": "Capa Para Banco Carro Protetora Tecido Palio Uno Siena Punto Preto Palio 1996 A 2024"
             }
           ]
         }

@@ -451,6 +451,9 @@ table {
   border-collapse: collapse;
   font-size: 0.875rem;
 }
+table.table-ncm {
+  width: max(100%, 1280px);
+}
 
 th,
 td {

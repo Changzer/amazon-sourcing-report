@@ -10,10 +10,11 @@ https://changzer.github.io/amazon-sourcing-report/
 
 ## What gets published
 
-Two markets share one rule. Publish a product only when it needs no certification and no special China export documents. An ordinary commercial invoice and packing list are enough. When in doubt, leave the item out.
+Three markets share one rule. Publish a product only when it needs no certification and no special China export documents. An ordinary commercial invoice and packing list are enough. When in doubt, leave the item out.
 
 - **Amazon US** (`amazon.com`). The catalog lists Clean picks only. The page can say how many reviewed picks were screened out for paperwork. It does not list Light or Needs-certification products.
-- **Amazon Brazil** (`amazon.com.br`). The same Clean rule applies, and the import screen is stricter (Inmetro, ANVISA, ANATEL, MAPA, and similar). The first snapshot is Dec 1, 2026. An empty product list is not a snapshot.
+- **Amazon Brazil** (`amazon.com.br`). The same Clean rule applies, and the import screen is stricter (Inmetro, ANVISA, ANATEL, MAPA, and similar). The first snapshot is Dec 1, 2026. That edition used the earlier category and agency screen. An empty product list is not a snapshot.
+- **Mercado Livre** (`mercadolivre.com.br`). The first snapshot is Dec 1, 2026. The Brazil screen now uses an 8-digit NCM plus Siscomex administrative treatment (tratamento administrativo). Listings may have no ASIN and no review count; the page shows the Mercado Livre item id (`mlb`) and the sold count instead.
 
 This is a practical screen, not legal advice. Confirm documents and duties with a freight forwarder or customs broker. Amazon may still ask for its own papers. Keep duty notes that belong to a published Clean pick, such as Section 232 on steel staples or velvet-hanger hooks.
 
@@ -22,10 +23,10 @@ Ranks, prices, ratings, review counts, ASINs, and certification labels come from
 ## How to add a week
 
 1. Edit `data/report.json`.
-2. Under `markets` → `us` or `br`, add an edition. Set `date` to `YYYY-MM-DD`. The page treats the newest date as the latest week.
+2. Under `markets` → `us`, `br`, or `ml-br`, add an edition. Set `date` to `YYYY-MM-DD`. The page treats the newest date as the latest week.
 3. Put only Clean picks in `picks`. Set `screening.reviewed`, `screening.published`, and `screening.screenedOut` so published equals the number of picks, and reviewed equals published plus screened out. `screenedOutBreakdown` may count light paperwork and needs-certification picks. Do not add those products to `picks`.
 4. Copy new photos into `images/` and set `image.file` to the filename. Do not hotlink Amazon. Leave `image` off when the snapshot has no photo.
-5. The first Brazil snapshot is the Dec 1, 2026 edition. Add later weeks the same way. Remove `pendingNote` once a market has an edition. An empty product list is not a snapshot.
+5. The first Amazon Brazil snapshot is the Dec 1, 2026 edition, screened with the earlier category and agency method. Mercado Livre's first snapshot is the same date and uses NCM plus Siscomex administrative treatment. Add later weeks the same way. Remove `pendingNote` once a market has an edition. An empty product list is not a snapshot. A Mercado Livre pick may set `asin` and `reviews` to null when `mlb` and `sold` are present.
 6. Run `node scripts/validate-report.mjs`.
 7. Open a pull request. The Pages workflow checks the data, then deploys `main`.
 
