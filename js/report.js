@@ -93,7 +93,7 @@
     }
     const host = url.hostname;
     const domain = market.domain;
-    const okHost = host === domain || host === "www." + domain;
+    const okHost = host === domain || host === "www." + domain || host === "produto." + domain;
     if (url.protocol !== "https:" || !okHost) return null;
     return url;
   }
@@ -461,7 +461,9 @@
 
   function screenNote(market) {
     if (market.id === "ml-br") {
-      const method = market.screeningMethod ? "Screen: " + market.screeningMethod + ". " : "";
+      const method = market.screeningMethod
+        ? "Screen: " + market.screeningMethod.replace(/\.+\s*$/, "") + ". "
+        : "";
       return method + "Amazon Brazil's Dec 1 edition used the earlier category and agency screen.";
     }
     if (market.id === "br") {
