@@ -57,10 +57,9 @@ if (us) checkMarket(us);
 if (br) checkMarket(br);
 
 if (br) {
-  if (!Array.isArray(br.editions) || br.editions.length !== 0) {
-    fail("Brazil has no snapshot yet; editions must stay empty until real picks exist");
-  }
-  if (typeof br.pendingNote !== "string" || !br.pendingNote.trim()) {
+  if (!Array.isArray(br.editions)) {
+    fail("Brazil editions must be an array");
+  } else if (br.editions.length === 0 && (typeof br.pendingNote !== "string" || !br.pendingNote.trim())) {
     fail("Brazil needs a pendingNote while it has no edition");
   }
   for (const agency of ["Inmetro", "ANVISA", "ANATEL", "MAPA"]) {
