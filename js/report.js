@@ -369,6 +369,187 @@
     return h("article", { class: "pick", id: anchorId(edition, pick) }, figure(pick), body);
   }
 
+  function groupLabel(pick) {
+    const id = pick.id || "";
+    const name = String(pick.name || "").toLowerCase();
+    if (id.startsWith("screen-hydrogel") || name.includes("hydrogel")) return "Hydrogel screen films";
+    if (
+      id.startsWith("screen-glass") ||
+      id === "jetech-glass" ||
+      name.includes("tempered glass") ||
+      name.includes("privacy glass") ||
+      name.includes("screen protector")
+    ) {
+      return "Tempered glass screen protectors";
+    }
+    if (id.startsWith("phone-case-magsafe") || name.includes("magsafe")) return "MagSafe cases";
+    if (id.startsWith("phone-case-film") || name.includes("screen film")) return "Case and film kits";
+    if (id.startsWith("waterproof-pouch")) return "Waterproof phone pouches";
+    if (id.startsWith("phone-case") || id === "iphone17-case") return "Phone cases";
+    if (id.startsWith("vacuum-bags") || name.includes("vácuo") || name.includes("vacuo")) return "Vacuum storage bags";
+    const wallHook = name.includes("gancho de parede") || name.includes("ventosa") || name.includes("cabideiro");
+    if (
+      (id.startsWith("velvet-hangers") || id.startsWith("wood-hangers") || id.startsWith("plastic-hangers")) &&
+      !wallHook &&
+      (name.includes("cabide") || id.startsWith("velvet-hangers") || id.startsWith("wood-hangers"))
+    ) {
+      return "Clothing hangers";
+    }
+    if (id.startsWith("adhesive-hooks") || name.includes("gancho adesivo") || name.includes("ganchos adesiv")) {
+      return "Adhesive hooks";
+    }
+    if (
+      id.startsWith("sprayers") ||
+      id === "tramontina-sprayer" ||
+      name.includes("pulverizador") ||
+      name.includes("borrifador")
+    ) {
+      return "Manual sprayers";
+    }
+    if (
+      id.startsWith("packing-tape") ||
+      id === "double-tape" ||
+      name.includes("empacotamento") ||
+      name.includes("double-sided")
+    ) {
+      return "Packing and double-sided tape";
+    }
+    if (id.startsWith("artist-brushes") || name.includes("pincel")) return "Artist brushes";
+    if (
+      id === "chamex-paper" ||
+      id.startsWith("copy-paper") ||
+      id.startsWith("drawing-paper") ||
+      id === "canson-pad" ||
+      name.includes("papel a4") ||
+      (name.includes("bloco") && name.includes("papel"))
+    ) {
+      return "Copy paper and drawing pads";
+    }
+    if (
+      id.startsWith("door-hooks") ||
+      id.startsWith("broom-holders") ||
+      id.startsWith("key-holders") ||
+      id.startsWith("shaver-holder") ||
+      name.includes("cabideiro") ||
+      name.includes("gancho de parede") ||
+      name.includes("ventosa") ||
+      name.includes("gancho de rede") ||
+      name.includes("porta chaves") ||
+      name.includes("porta vassoura") ||
+      name.includes("suporte de vassoura") ||
+      name.includes("suporte vassoura") ||
+      name.includes("porta esponja")
+    ) {
+      return "Hooks and holders";
+    }
+    if (id.startsWith("drawer-organizers")) return "Drawer organizers";
+    if (id.startsWith("laundry-bags")) return "Laundry bags";
+    if (id.startsWith("resistance-bands")) return "Resistance bands";
+    if (id.startsWith("ankle-weights")) return "Ankle weights";
+    if (id.startsWith("sports-balls")) return "Sports balls";
+    if (id.startsWith("yoga-mats")) return "Yoga mats";
+    if (id.startsWith("tool-kits")) return "Hand tool kits";
+    if (
+      id.startsWith("kitchen-knives") ||
+      id.startsWith("cookware") ||
+      id.startsWith("flatware") ||
+      id.startsWith("food-containers") ||
+      id.startsWith("steel-bowls")
+    ) {
+      return "Kitchenware";
+    }
+    if (id.startsWith("hose-holder")) return "Hose holders";
+    if (id.startsWith("correction-tape") || id.startsWith("tape-glue")) return "Correction tape and tape glue";
+    if (id === "pack-lixo" || id.startsWith("trash-bags")) return "Trash bags";
+    if (id === "pentel-energel" || id.startsWith("ballpoint-pen")) return "Gel and ballpoint pens";
+    if (id.startsWith("swim-cap") || id.startsWith("swim-goggles") || id.startsWith("earplugs")) return "Swim gear";
+    if (id === "scotch-brite" || id.startsWith("cleaning-cloths") || (id.startsWith("sponges") && !name.includes("porta esponja")) || id.startsWith("squeegee")) {
+      return "Sponges, cloths, and squeegees";
+    }
+    if (id === "sticky-notes" || id.startsWith("notebooks") || id.startsWith("pp-folder")) {
+      return "Notebooks, folders, and sticky notes";
+    }
+    if (id === "souza-canvas" || id.startsWith("oil-pastels")) return "Canvas and oil pastels";
+    return null;
+  }
+
+  function catalogRows(picks) {
+    const rows = [];
+    const index = new Map();
+    for (const pick of picks) {
+      const label = groupLabel(pick);
+      if (!label) {
+        rows.push({ label: null, picks: [pick] });
+        continue;
+      }
+      let row = index.get(label);
+      if (!row) {
+        row = { label, picks: [] };
+        index.set(label, row);
+        rows.push(row);
+      }
+      row.picks.push(pick);
+    }
+    return rows;
+  }
+
+  function variantThumb(pick) {
+    if (!pick.image || !safeImageFile(pick.image.file)) {
+      return h("div", { class: "variant-missing", text: "No photo" });
+    }
+    return h("img", {
+      src: asset("images/" + pick.image.file),
+      alt: pick.image.alt || "",
+      width: "72",
+      height: "72",
+    });
+  }
+
+  function renderVariant(market, edition, pick, showNcm, showTreatment) {
+    const body = h("div", { class: "variant-body" });
+    body.append(h("h4", { text: pick.name }));
+    const line = metrics(pick);
+    if (line) body.append(h("p", { class: "metrics", text: line }));
+    if (pick.originalTitle) {
+      body.append(h("p", { class: "note" }, h("span", { class: "field-label", text: "Listing title" }), pick.originalTitle));
+    }
+    if (showNcm && pick.ncm) {
+      const source = pick.ncmSource ? " · " + pick.ncmSource : "";
+      body.append(h("p", { class: "note" }, h("span", { class: "field-label", text: "NCM" }), pick.ncm + source));
+    }
+    if (showTreatment && pick.adminTreatment) {
+      body.append(
+        h("p", { class: "note" }, h("span", { class: "field-label", text: "Admin treatment" }), pick.adminTreatment),
+      );
+    }
+    if (pick.why) body.append(h("p", { class: "why" }, h("span", { class: "field-label", text: "Why it clears" }), pick.why));
+    const link = listingLink(pick, market);
+    if (link) body.append(link);
+    return h("li", { id: anchorId(edition, pick) }, variantThumb(pick), body);
+  }
+
+  function renderGroup(market, edition, label, picks) {
+    const body = h("div", { class: "pick-body" });
+    body.append(h("p", { class: "kicker", text: picks.length + " listings" }));
+    body.append(h("h3", { text: label }));
+    const ncms = [...new Set(picks.map((pick) => pick.ncm).filter(Boolean))];
+    const treatments = [...new Set(picks.map((pick) => pick.adminTreatment).filter(Boolean))];
+    if (ncms.length === 1) {
+      const source = picks.find((pick) => pick.ncmSource)?.ncmSource;
+      body.append(
+        h("p", { class: "note" }, h("span", { class: "field-label", text: "NCM" }), ncms[0] + (source ? " · " + source : "")),
+      );
+    }
+    if (treatments.length === 1) {
+      body.append(h("p", { class: "note" }, h("span", { class: "field-label", text: "Admin treatment" }), treatments[0]));
+    }
+    const list = h("ul", { class: "variant-list" });
+    for (const pick of picks) list.append(renderVariant(market, edition, pick, ncms.length !== 1, treatments.length !== 1));
+    body.append(list);
+    const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return h("article", { class: "pick pick-group", id: "group-" + edition.date + "-" + slug }, body);
+  }
+
   function cell(text, className) {
     return h("td", className ? { class: className } : {}, text || "");
   }
@@ -460,16 +641,12 @@
   }
 
   function screenNote(market) {
+    if (!market.screeningMethod) return "";
+    const method = "Screen: " + market.screeningMethod.replace(/\.+\s*$/, "") + ". ";
     if (market.id === "ml-br") {
-      const method = market.screeningMethod
-        ? "Screen: " + market.screeningMethod.replace(/\.+\s*$/, "") + ". "
-        : "";
-      return method + "Amazon Brazil's Dec 1 edition used the earlier category and agency screen.";
+      return method + "Amazon Brazil uses the same NCM and Siscomex rule, plus the China-export screen.";
     }
-    if (market.id === "br") {
-      return "This Amazon Brazil edition used the category and agency screen. Mercado Livre uses NCM plus Siscomex administrative treatment.";
-    }
-    return "";
+    return method;
   }
 
   function renderReport() {
@@ -526,6 +703,8 @@
       for (const item of edition.highlights) list.append(h("li", { text: item }));
       parts.push(h("section", { class: "block" }, h("h2", { text: "This edition" }), list));
     }
+    const rows = catalogRows(edition.picks);
+    const grouped = rows.some((row) => row.picks.length > 1);
     const catalog = h(
       "section",
       { class: "block", id: "catalog" },
@@ -535,8 +714,18 @@
           ? "Live catalog. Every item below is a Clean pick from the latest week: no certificate, and no special China export document."
           : "Clean picks from this earlier snapshot. The live catalog is the latest week.",
       }),
+      grouped
+        ? h("p", {
+            class: "caption",
+            text: "Near-duplicate listings are grouped here so the catalog stays readable. Each line is still its own published pick. The comparison table lists every listing.",
+          })
+        : null,
     );
-    for (const pick of edition.picks) catalog.append(renderPick(market, edition, pick));
+    for (const row of rows) {
+      catalog.append(
+        row.picks.length > 1 ? renderGroup(market, edition, row.label, row.picks) : renderPick(market, edition, row.picks[0]),
+      );
+    }
     parts.push(catalog, renderTable(market, edition));
     if (market.coverage && market.coverage.length) {
       const list = h("ul", { class: "coverage" });

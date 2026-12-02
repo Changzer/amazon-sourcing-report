@@ -398,6 +398,49 @@ h2 {
   line-height: 1.25;
 }
 
+.pick-group {
+  display: block;
+}
+
+.variant-list {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+
+.variant-list li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0.55rem 0.85rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 7.5rem;
+}
+
+.variant-list img,
+.variant-missing {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--line);
+}
+
+.variant-missing {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.variant-list h4 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 .metrics {
   margin: 0;
   font-variant-numeric: tabular-nums;
