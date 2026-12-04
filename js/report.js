@@ -3,6 +3,8 @@
   const reportRoot = document.querySelector("#report");
 
   let report = null;
+  let niche = null;
+  let catalog = "bestsellers";
   let marketId = "us";
   let week = "";
   let optionsMarket = null;
@@ -57,6 +59,7 @@
 
   function readFromUrl() {
     const params = new URLSearchParams(window.location.search);
+    catalog = params.get("catalog") === "niche" ? "niche" : "bestsellers";
     const requested = params.get("market");
     marketId = report.markets.some((market) => market.id === requested) ? requested : report.markets[0].id;
     week = params.get("week") || "";
@@ -64,12 +67,19 @@
 
   function syncUrl() {
     const url = new URL(window.location.href);
+    if (catalog === "niche") url.searchParams.set("catalog", "niche");
+    else url.searchParams.delete("catalog");
     url.searchParams.set("market", marketId);
     if (week) url.searchParams.set("week", week);
     else url.searchParams.delete("week");
     const next = url.pathname + url.search + url.hash;
     const current = window.location.pathname + window.location.search + window.location.hash;
     if (next !== current) history.pushState(null, "", next);
+  }
+
+  function renderActive() {
+    if (catalog === "niche") renderNiche();
+    else renderReport();
   }
 
   function syncTitle(market, edition) {
@@ -99,7 +109,24 @@
   }
 
   function buildChrome() {
-    const marketField = h("fieldset", {}, h("legend", { text: "Market" }));
+    const catalogField = h("fieldset", { id: "catalog-field" }, h("legend", { text: "Catalog" }));
+    const catalogToggle = h("div", { class: "market-toggle catalog-toggle", role: "group" });
+    for (const item of [
+      ["bestsellers", "Bestsellers"],
+      ["niche", "Niche"],
+    ]) {
+      const button = h("button", { type: "button", "data-catalog": item[0], "aria-pressed": "false", text: item[1] });
+      button.addEventListener("click", () => {
+        catalog = item[0];
+        syncUrl();
+        syncChrome();
+        renderActive();
+      });
+      catalogToggle.append(button);
+    }
+    catalogField.append(catalogToggle);
+
+    const marketField = h("fieldset", { id: "market-field" }, h("legend", { text: "Market" }));
     const toggle = h("div", { class: "market-toggle", role: "group" });
     for (const market of report.markets) {
       const button = h("button", { type: "button", "data-market": market.id, "aria-pressed": "false" });
@@ -109,9 +136,10 @@
       );
       button.addEventListener("click", () => {
         marketId = market.id;
+        catalog = "bestsellers";
         syncUrl();
         syncChrome();
-        renderReport();
+        renderActive();
       });
       toggle.append(button);
     }
@@ -122,9 +150,10 @@
     select.addEventListener("change", () => {
       const newest = sortedEditions(currentMarket())[0];
       week = select.value === newest?.date ? "" : select.value;
+      catalog = "bestsellers";
       syncUrl();
       syncChrome();
-      renderReport();
+      renderActive();
     });
     const latestButton = h("button", {
       type: "button",
@@ -134,23 +163,35 @@
     });
     latestButton.addEventListener("click", () => {
       week = "";
+      catalog = "bestsellers";
       syncUrl();
       syncChrome();
-      renderReport();
+      renderActive();
     });
     weekField.append(
       h("div", { class: "week-controls" }, select, latestButton),
       h("p", { id: "week-status", class: "week-status" }),
     );
-    controls.replaceChildren(marketField, weekField);
+    controls.replaceChildren(catalogField, marketField, weekField);
   }
 
   function syncChrome() {
+    for (const button of controls.querySelectorAll("[data-catalog]")) {
+      button.setAttribute("aria-pressed", button.dataset.catalog === catalog ? "true" : "false");
+    }
+    const marketField = document.querySelector("#market-field");
+    const weekField = document.querySelector("#week-field");
+    if (catalog === "niche") {
+      if (marketField) marketField.hidden = true;
+      if (weekField) weekField.hidden = true;
+      document.title = "Niche · Amazon sourcing report";
+      return;
+    }
+    if (marketField) marketField.hidden = false;
     const market = currentMarket();
     for (const button of controls.querySelectorAll("[data-market]")) {
       button.setAttribute("aria-pressed", button.dataset.market === market.id ? "true" : "false");
     }
-    const weekField = document.querySelector("#week-field");
     const select = document.querySelector("#week");
     const latestButton = document.querySelector("#latest");
     const status = document.querySelector("#week-status");
@@ -749,6 +790,223 @@
     reportRoot.replaceChildren(...parts);
   }
 
+  function httpsUrl(raw) {
+    let url;
+    try {
+      url = new URL(raw);
+    } catch {
+      return null;
+    }
+    if (url.protocol !== "https:") return null;
+    return url;
+  }
+
+  function externalLink(href, text) {
+    const url = httpsUrl(href);
+    if (!url) return h("span", { text: text || href || "" });
+    return h("a", { href: url.href, target: "_blank", rel: "noopener noreferrer", text: text || url.href });
+  }
+
+  function formatMarkup(value) {
+    const rounded = Math.round(Number(value));
+    if (!Number.isFinite(rounded)) return "";
+    return rounded.toLocaleString("en-US") + "%";
+  }
+
+  function nichePhoto(pick) {
+    const name = String(pick.image || "").split("/").pop();
+    if (!/^ywg-\d+\.jpg$/.test(name)) {
+      return h("figure", { class: "photo" }, h("div", { class: "photo-missing", text: "No photo in this snapshot" }));
+    }
+    return h("figure", { class: "photo" }, h("img", { src: asset("images/niche/" + name), alt: pick.name || "" }));
+  }
+
+  function renderNichePick(pick) {
+    const body = h("div", { class: "pick-body" });
+    body.append(h("p", { class: "kicker", text: pick.market || "Amazon US" }));
+    body.append(h("h3", { text: pick.name }));
+    const bits = [];
+    if (pick.retail_price_as_shown) bits.push(pick.retail_price_as_shown);
+    if (pick.factory_price_as_shown) bits.push(pick.factory_price_as_shown);
+    if (pick.markup_pct != null) bits.push(formatMarkup(pick.markup_pct) + " markup");
+    if (bits.length) body.append(h("p", { class: "metrics", text: bits.join(" · ") }));
+    if (pick.why_niche) {
+      body.append(h("p", { class: "why" }, h("span", { class: "field-label", text: "Why it is niche" }), pick.why_niche));
+    }
+    if (pick.factory_unit_note) {
+      body.append(h("p", { class: "note" }, h("span", { class: "field-label", text: "Pack and price" }), pick.factory_unit_note));
+    }
+    if (pick.pack_moq) {
+      body.append(h("p", { class: "note" }, h("span", { class: "field-label", text: "MOQ" }), pick.pack_moq));
+    }
+    if (pick.ncm) {
+      const source = pick.ncm_source ? " · " + pick.ncm_source : "";
+      body.append(h("p", { class: "note" }, h("span", { class: "field-label", text: "NCM" }), pick.ncm + source));
+    }
+    if (pick.siscomex) {
+      body.append(h("p", { class: "note" }, h("span", { class: "field-label", text: "Siscomex" }), pick.siscomex));
+    }
+    if (pick.why_clean) {
+      body.append(h("p", { class: "why" }, h("span", { class: "field-label", text: "Why it clears" }), pick.why_clean));
+    }
+    const links = h("p", { class: "listing" });
+    if (pick.retail_url) links.append(externalLink(pick.retail_url, "Amazon listing " + (pick.listing_id || "")));
+    if (pick.factory_url) {
+      if (links.childNodes.length) links.append(document.createTextNode(" · "));
+      links.append(externalLink(pick.factory_url, "Factory page"));
+    }
+    if (links.childNodes.length) body.append(links);
+    return h("article", { class: "pick", id: pick.id }, nichePhoto(pick), body);
+  }
+
+  function nicheCell(text, className) {
+    return h("td", className ? { class: className } : {}, text || "");
+  }
+
+  function renderNiche() {
+    if (!niche || !Array.isArray(niche.published)) {
+      reportRoot.replaceChildren(
+        h("p", { class: "error", text: "The Niche list could not be loaded. Open this site over HTTP so data/niche.json can be read." }),
+      );
+      return;
+    }
+    const fx = niche.fx || {};
+    const coverage = niche.coverage || {};
+    const method = h(
+      "header",
+      { class: "edition-head" },
+      h("p", { class: "week-flag", text: "Niche" }),
+      h("h2", { class: "edition-title", text: niche.title || "Niche" }),
+      h("p", {
+        class: "captured",
+        text: "Captured Friday, 4 December 2026, about 10:00–10:20 AM Asia/Shanghai. These picks are not from Best Sellers, Movers & Shakers, or Mais vendidos.",
+      }),
+      h("p", {
+        class: "captured",
+        text: "Markup = (marketplace retail − factory unit price) / factory unit price. A pick is published only when that markup is strictly above 300%. This is factory-to-retail markup, not landed net margin. No freight, duty, or marketplace fees were estimated.",
+      }),
+      h("p", { class: "captured" },
+        "FX: 1 CNY = " + fx.CNY_USD + " USD, and 1 USD = " + fx.USD_CNY + " CNY, from ExchangeRate-API at " +
+          (fx.time_last_update_asia_shanghai || "8:02 AM Asia/Shanghai on 4 December 2026") + ". ",
+        externalLink(fx.source && fx.source.split(" ")[0], "ExchangeRate-API"),
+        ". Original CNY factory prices and USD retail prices are both shown.",
+      ),
+      h("p", {
+        class: "captured",
+        text: "The clean-import screen is the same as the weekly catalogs. Brazil retail comparables were not published in this edition. Inferred NCMs and Siscomex notes are still shown so a Brazil import read is possible.",
+      }),
+    );
+    const catalog = h(
+      "section",
+      { class: "block", id: "catalog" },
+      h("h2", { text: "Published picks" }),
+      h("p", {
+        text: "Seven factory-to-retail picks. Headline markup on the published regular prices runs from " +
+          formatMarkup(coverage.markup_range_published_pct && coverage.markup_range_published_pct[0]) +
+          " to " +
+          formatMarkup(coverage.markup_range_published_pct && coverage.markup_range_published_pct[1]) +
+          ".",
+      }),
+    );
+    for (const pick of niche.published) catalog.append(renderNichePick(pick));
+
+    const priceHead = h("tr");
+    for (const label of ["Product", "Retail", "Factory price", "Unit used", "Markup", "IDs"]) {
+      priceHead.append(h("th", { scope: "col", text: label }));
+    }
+    const priceBody = h("tbody");
+    for (const pick of niche.published) {
+      const ids = h("td");
+      if (pick.listing_id) ids.append(externalLink(pick.retail_url, pick.listing_id));
+      if (pick.factory_url) {
+        ids.append(document.createTextNode(pick.listing_id ? " · " : ""));
+        ids.append(externalLink(pick.factory_url, "Factory"));
+      }
+      priceBody.append(
+        h(
+          "tr",
+          {},
+          nicheCell(pick.name),
+          nicheCell(pick.retail_price_as_shown),
+          nicheCell(pick.factory_price_as_shown),
+          nicheCell(
+            (pick.factory_unit_used_cny != null ? "CNY " + pick.factory_unit_used_cny : "") +
+              (pick.factory_usd != null ? " · USD " + pick.factory_usd : ""),
+          ),
+          nicheCell(formatMarkup(pick.markup_pct), "num"),
+          ids,
+        ),
+      );
+    }
+    const screenHead = h("tr");
+    for (const label of ["Product", "Factory", "NCM", "NCM source", "Siscomex", "Why it clears"]) {
+      screenHead.append(h("th", { scope: "col", text: label }));
+    }
+    const screenBody = h("tbody");
+    for (const pick of niche.published) {
+      screenBody.append(
+        h(
+          "tr",
+          {},
+          nicheCell(pick.name),
+          nicheCell(pick.factory_source),
+          nicheCell(pick.ncm),
+          nicheCell(pick.ncm_source),
+          nicheCell(pick.siscomex),
+          nicheCell(pick.why_clean),
+        ),
+      );
+    }
+    const failed = (niche.rejected || []).filter((item) => item.reason === "failed_margin");
+    const incomplete = (niche.rejected || []).filter((item) => item.reason !== "failed_margin");
+    const rejectList = h("ul", { class: "coverage" });
+    for (const item of failed.concat(incomplete)) {
+      const bits = [item.name];
+      if (item.markup_pct_range) bits.push(item.markup_pct_range);
+      if (item.notes) bits.push(item.notes);
+      rejectList.append(h("li", { text: bits.join(" — ") }));
+    }
+    const coverageNote =
+      coverage.candidates_pursued +
+      " leads, " +
+      coverage.published +
+      " published, " +
+      coverage.failed_margin +
+      " failed margin (stainless tablecloth clips, 26–59%), " +
+      coverage.failed_clean_screen +
+      " failed the clean screen, " +
+      coverage.incomplete_price_or_match +
+      " incomplete.";
+    reportRoot.replaceChildren(
+      method,
+      catalog,
+      h(
+        "section",
+        { class: "block", id: "table" },
+        h("h2", { text: "Prices" }),
+        h("div", { class: "table-wrap" }, h("table", { class: "table-ncm" }, h("thead", {}, priceHead), priceBody)),
+        h("p", {
+          class: "caption",
+          text: "Retail stays in the USD amount shown on Amazon. Factory prices stay in CNY. USD next to the unit used is only the FX conversion of that CNY unit.",
+        }),
+      ),
+      h(
+        "section",
+        { class: "block" },
+        h("h2", { text: "Sourcing and screen" }),
+        h("div", { class: "table-wrap" }, h("table", { class: "table-ncm" }, h("thead", {}, screenHead), screenBody)),
+      ),
+      h(
+        "section",
+        { class: "block" },
+        h("h2", { text: "Coverage" }),
+        h("p", { text: coverageNote }),
+        coverage.note_on_count ? h("p", { text: coverage.note_on_count }) : null,
+        rejectList,
+      ),
+    );
+  }
+
   fetch(asset("data/report.json"), { cache: "no-cache" })
     .then((response) => {
       if (!response.ok) throw new Error(String(response.status));
@@ -759,12 +1017,18 @@
         throw new Error("Report has no markets");
       }
       report = data;
-      readFromUrl();
-      buildChrome();
-      syncChrome();
-      renderReport();
-      const slot = document.querySelector("#next-update");
-      if (slot && data.nextUpdate) slot.textContent = data.nextUpdate;
+      return fetch(asset("data/niche.json"), { cache: "no-cache" })
+        .then((response) => (response.ok ? response.json() : null))
+        .catch(() => null)
+        .then((nicheData) => {
+          niche = nicheData;
+          readFromUrl();
+          buildChrome();
+          syncChrome();
+          renderActive();
+          const slot = document.querySelector("#next-update");
+          if (slot && data.nextUpdate) slot.textContent = data.nextUpdate;
+        });
     })
     .catch(() => {
       reportRoot.replaceChildren(
@@ -779,6 +1043,6 @@
     if (!report) return;
     readFromUrl();
     syncChrome();
-    renderReport();
+    renderActive();
   });
 })();

@@ -20,6 +20,8 @@ This is a practical screen, not legal advice. Confirm documents and duties with 
 
 Ranks, prices, ratings, review counts, ASINs, and certification labels come from that week's snapshot. Do not invent them. If a field is missing, omit it.
 
+The **Niche** tab is a separate catalog, not a fourth market. Open it with `?catalog=niche`. Bestsellers stay the default (`?catalog=bestsellers`, or omit `catalog`). `?market=` and `?week=` still select the weekly catalogs and are not used to identify Niche. Niche picks live in `data/niche.json`, with photos in `images/niche/`. A pick is published only when factory-to-retail markup is strictly above 300%. That markup is not landed net margin. The first edition was captured Friday, 4 December 2026, about 10:00–10:20 AM Asia/Shanghai.
+
 ## How to add a week
 
 1. Edit `data/report.json`.
@@ -46,7 +48,9 @@ Open http://127.0.0.1:8765/
 
 - `index.html`, `css/report.css`, `js/report.js` — the report
 - `data/report.json` — markets, editions, and picks
+- `data/niche.json` — Niche picks, FX, and coverage
 - `images/` — product photos, including the original download set
+- `images/niche/` — official Yiwugo photos for published Niche picks
 - `.github/workflows/pages.yml` — validates the data and deploys GitHub Pages
 
 The page only shows photos referenced by a published pick. Other files in `images/` are kept in the repo and are not catalog entries.

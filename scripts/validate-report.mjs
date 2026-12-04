@@ -83,6 +83,8 @@ if (us) {
   }
 }
 
+checkNiche();
+
 if (errors.length) {
   for (const error of errors) console.error(error);
   process.exit(1);
@@ -99,6 +101,10 @@ for (const market of report.markets) {
       `${market.id} ${edition.date}: ${edition.picks.length} published, ${edition.screening.screenedOut} screened out`,
     );
   }
+}
+if (errors.length === 0) {
+  const niche = JSON.parse(readFileSync(join(root, "data", "niche.json"), "utf8"));
+  console.log(`niche: ${niche.published.length} published`);
 }
 
 function checkMarket(market) {
@@ -211,5 +217,68 @@ function checkPick(market, where, pick) {
       fail(label + " image file is missing: " + file);
     }
     if (!pick.image.alt) fail(label + " image needs alt text");
+  }
+}
+
+function checkNiche() {
+  let niche;
+  try {
+    niche = JSON.parse(readFileSync(join(root, "data", "niche.json"), "utf8"));
+  } catch {
+    fail("data/niche.json is missing or unreadable");
+    return;
+  }
+  if (!Array.isArray(niche.published) || niche.published.length !== 7) fail("niche must publish 7 picks");
+  const coverage = niche.coverage || {};
+  if (coverage.candidates_pursued !== 14) fail("niche coverage leads must be 14");
+  if (coverage.published !== 7) fail("niche coverage published must be 7");
+  if (coverage.failed_margin !== 1) fail("niche coverage failed margin must be 1");
+  if (coverage.failed_clean_screen !== 0) fail("niche coverage failed clean screen must be 0");
+  if (coverage.incomplete_price_or_match !== 6) fail("niche coverage incomplete must be 6");
+  if (!niche.fx || niche.fx.CNY_USD !== 0.149848) fail("niche FX must be 1 CNY = 0.149848 USD");
+  if (typeof niche.fx.USD_CNY !== "number") fail("niche FX must keep USD per CNY");
+  if (coverage.not_from_bestseller_lists !== true) fail("niche must say it is not from bestseller lists");
+  const publishedImages = new Set();
+  for (const pick of niche.published || []) {
+    const label = "niche / " + (pick.name || pick.id || "(unnamed)");
+    if (typeof pick.name !== "string" || !pick.name.trim()) fail(label + " missing name");
+    if (!(Number(pick.markup_pct) > 300)) fail(label + " markup must be strictly above 300%");
+    if (typeof pick.retail_price_as_shown !== "string" || !pick.retail_price_as_shown.includes("USD")) {
+      fail(label + " must keep the USD retail price");
+    }
+    if (typeof pick.factory_price_as_shown !== "string" || !pick.factory_price_as_shown.includes("CNY")) {
+      fail(label + " must keep the CNY factory price");
+    }
+    for (const key of ["retail_url", "factory_url"]) {
+      try {
+        const url = new URL(pick[key]);
+        if (url.protocol !== "https:") fail(label + " " + key + " must be https");
+      } catch {
+        fail(label + " " + key + " is unreadable");
+      }
+    }
+    if (pick.ncm_source !== "inferred") fail(label + " ncm_source must be inferred");
+    if (typeof pick.ncm !== "string" || !pick.ncm.trim()) fail(label + " missing ncm");
+    if (typeof pick.siscomex !== "string" || !pick.siscomex.trim()) fail(label + " missing siscomex");
+    const image = String(pick.image || "");
+    if (!/^images\/niche\/ywg-\d+\.jpg$/.test(image)) fail(label + " image must be images/niche/ywg-*.jpg");
+    else if (!existsSync(join(root, image))) fail(label + " image file is missing");
+    else publishedImages.add(image.split("/").pop());
+  }
+  const expectedImages = [
+    "ywg-965167061.jpg",
+    "ywg-947146265.jpg",
+    "ywg-977269870.jpg",
+    "ywg-970457457.jpg",
+    "ywg-983281922.jpg",
+    "ywg-948056866.jpg",
+    "ywg-958394605.jpg",
+  ];
+  for (const file of expectedImages) {
+    if (!publishedImages.has(file)) fail("niche published photos missing " + file);
+  }
+  const margin = (niche.rejected || []).find((item) => item.reason === "failed_margin");
+  if (!margin || !String(margin.markup_pct_range || "").includes("26") || !String(margin.markup_pct_range).includes("59")) {
+    fail("niche must record the stainless tablecloth clips at 26–59%");
   }
 }
