@@ -20,7 +20,7 @@ This is a practical screen, not legal advice. Confirm documents and duties with 
 
 Ranks, prices, ratings, review counts, ASINs, and certification labels come from that week's snapshot. Do not invent them. If a field is missing, omit it.
 
-The **Niche** tab is a separate catalog, not a fourth market. Open it with `?catalog=niche`. Bestsellers stay the default (`?catalog=bestsellers`, or omit `catalog`). `?market=` and `?week=` still select the weekly catalogs and are not used to identify Niche. Niche picks live in `data/niche.json`, with photos in `images/niche/`. A pick is published only when factory-to-retail markup is strictly above 300%. That markup is not landed net margin. The first edition was captured Friday, 4 December 2026, about 10:00–10:20 AM Asia/Shanghai.
+The **Niche** tab is a separate catalog, not a fourth market. Open it with `?catalog=niche`. Bestsellers stay the default (`?catalog=bestsellers`, or omit `catalog`). `?market=` and `?week=` still select the weekly catalogs and are not used to identify Niche. Niche picks live in `data/niche.json`, with photos in `images/niche/`. A pick is published only when factory-to-retail markup is strictly above 300%. That markup is not landed net margin. The first edition was captured Friday, 4 December 2026, about 10:00–10:20 AM Asia/Shanghai. The Dec 7, 2026 edition replaced it, captured Monday, 7 December 2026, about 9:15–9:30 AM Asia/Shanghai.
 
 ## How to add a week
 
