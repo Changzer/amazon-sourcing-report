@@ -1,280 +1,274 @@
 {
-  "title": "Niche Yiwu sourcing — Dec 7, 2026 edition",
-  "captured": "Monday, Dec 7, 2026, about 9:15–9:30 AM Asia/Shanghai",
+  "title": "Niche Yiwu sourcing — Dec 14, 2026 edition",
+  "captured": "Monday, Dec 14, 2026, about 8:53–9:11 AM Asia/Shanghai",
   "timezone": "Asia/Shanghai",
   "fx": {
     "source": "https://open.er-api.com/v6/latest/USD and https://open.er-api.com/v6/latest/CNY",
     "provider": "https://www.exchangerate-api.com",
-    "time_last_update_utc": "Mon, 07 Dec 2026 00:02:31 +0000",
-    "time_last_update_asia_shanghai": "Monday, Dec 7, 2026, 8:02 AM Asia/Shanghai",
-    "USD_CNY": 6.674023,
-    "USD_BRL": 5.700385,
-    "CNY_USD": 0.149835,
-    "CNY_BRL": 0.850919
+    "time_last_update_utc": "Mon, 14 Dec 2026 00:02:31 +0000",
+    "time_last_update_asia_shanghai": "Monday, Dec 14, 2026, 8:02 AM Asia/Shanghai",
+    "USD_CNY": 6.687954,
+    "USD_BRL": 5.743835,
+    "CNY_USD": 0.149523,
+    "CNY_BRL": 0.864603
   },
   "published": [
     {
-      "id": "niche-collar-stays",
-      "name": "MENCH SUPER STAYS plastic collar stays, 100-pack, mixed sizes 2 / 2.2 / 2.5 / 2.7 or 3 in, white",
+      "id": "niche-hanger-connector-hooks",
+      "name": "Mlici space-saving hanger connector hooks, 60-pack, clear, plastic cascading hooks",
       "market": "Amazon US",
-      "retail_price_as_shown": "USD 5.79 / 100-pack",
-      "retail_price_used_for_markup_usd": 5.79,
-      "retail_url": "https://www.amazon.com/dp/B07VYVJVM9",
-      "listing_id": "B07VYVJVM9",
-      "retail_captured": "Dec 7, 2026, about 9:20 AM Asia/Shanghai",
-      "retail_notes": "Confirmed on the amazon.com search results page for “plastic collar stays 24 pack” this run (card labeled “Price, product page,” 4.7 stars, 2.7K reviews, 800+ bought in the past month, delivery Mon, Dec 21). The product page fetched from a non-US locale did not show a USD featured offer, so the published price is the USD search-card / product-page price, not a GBP conversion. Same-page siblings included a 120-pack at USD 5.99 and a 100-pack at USD 4.95 typical USD 6.25; the 100-pack title that matches this ASIN was used. Brazil comparables were not published.",
-      "factory_source": "Yiwugo, 尚宝钰头饰品实力供应商, 义乌市福田街道尚经村三区 (Yiwu / 产业带). Supporting market-booth offer: 乐焱服装辅料, 义乌国际商贸城三区 3F booth 28115 (H5), https://www.yiwugo.com/product/detail/926472706.html, CNY 0.01 each, MOQ 1,000, SKU 1.2×6 cm, listing updated Dec 6, 2026.",
-      "factory_url": "https://www.yiwugo.com/product/detail/985981424.html",
-      "factory_price_as_shown": "CNY 0.02–0.04, MOQ 2; SKU 小号 CNY 0.02, 大号 CNY 0.04 (updated 2026-07-11)",
-      "factory_unit_used_cny": 4.0,
-      "factory_unit_note": "100 × CNY 0.04 (大号). Retail pack is mixed lengths 2–3 in; factory lists only 大号/小号, so the higher 大号 unit is used and understates markup if many pieces are 小号. Like-for-like pack math: 100-pack retail vs 100 factory pieces. FX: factory USD = 4.00 × 0.149835 = 0.59934. Markup = (5.79 − 0.59934) / 0.59934 = 866.06%. Official listing photo saved as images/niche/ywg-985981424.jpg from the Yiwugo gallery (https://cbu01.alicdn.com/img/ibank/O1CN01ZUDa0B22d5kLE3nKx_!!2034017142-0-cib.jpg).",
-      "pack_moq": "Retail 100-pack vs 100 × factory 大号 unit; factory MOQ 2 pieces",
-      "markup_pct": 866.06,
-      "factory_usd": 0.5993,
-      "search_term": "塑料领撑 衣领插片",
-      "why_niche": "Plain PVC shirt-collar inserts; real retail demand; not in this week’s or prior published bestseller catalogs, and not taken from the weekly Best Sellers / Mais vendidos pulls.",
-      "why_clean": "US: ordinary plastic clothing accessory for adult dress shirts, not a children’s product, not electronic, no FDA/CPSC/FCC. Brazil inferred NCM 3926.20.00 (articles of apparel and clothing accessories, of plastic); 3926.90.90 is also plausible. Siscomex ANVISA destaques on both codes are medical/hospital use (and 3926.90.90 also has recycled-food-packaging and ballistic-shield destaques), which do not apply. China export: ordinary plastic, no battery or DG.",
-      "ncm": "3926.20.00",
+      "retail_price_as_shown": "USD 9.99 / 60-pack (USD 0.14/count); list price USD 12.99 not used",
+      "retail_price_used_for_markup_usd": 9.99,
+      "retail_url": "https://www.amazon.com/dp/B08CS8DQ8P",
+      "listing_id": "B08CS8DQ8P",
+      "retail_captured": "Dec 14, 2026, about 9:00 AM Asia/Shanghai (rechecked 9:10 AM)",
+      "retail_notes": "Confirmed on the amazon.com product page this run (USD price shown, In Stock, 4.5 stars, 3,091 ratings) and on the amazon.com search card for “hanger connector hooks cascading” (USD 9.99, labeled “Price, product page,” 700+ bought in the past month). Clear plastic S-hook that clips over a hanger neck. Brazil comparable: amazon.com.br product page for the same ASIN B08CS8DQ8P (Mlici, clear, 60-pack) showed BRL 104,59 at about 9:06 AM Asia/Shanghai, sold and shipped by Amazon Global, “Taxas de importação já incluídas” (estimated import fees BRL 20,85 included). Same pack count, so it pairs like-for-like; Brazil markup at the same factory cost would be about 4,940%, recorded only as a comparable.",
+      "factory_source": "Yiwugo, 惠爆工厂店 (Yiwu / 浙江省金华市义乌市 on the search card; listing booth code 88800 is the Yiwugo online-seller placeholder, no physical booth shown). Supporting market-booth offer: 志升日用品, 义乌国际商贸城四区 2F booth 36338, https://www.yiwugo.com/product/detail/936548534.html, CNY 0.06 at MOQ 5,000–49,999, CNY 0.05 at 50,000+.",
+      "factory_url": "https://www.yiwugo.com/product/detail/965720724.html",
+      "factory_price_as_shown": "CNY 0.02–0.04, MOQ 10; SKUs 粉/绿/蓝 散装 CNY 0.02; 10个装单个价 SKUs CNY 0.04 (updated 2026-08-23)",
+      "factory_unit_used_cny": 2.4,
+      "factory_unit_note": "60 × CNY 0.04, the higher 10个装 (packed) per-piece SKU price, used as the conservative figure because the retail pack is a packed retail set. Using the 散装 CNY 0.02 SKU would give about 5,467.71%. The supporting district-4 booth listing at CNY 0.06 would give about 1,755.90%. Like-for-like pack math: 60-pack retail vs 60 factory pieces. FX: factory USD = 2.40 × 0.149523 = 0.35886. Markup = (9.99 − 0.35886) / 0.35886 = 2,683.85%. Official listing photo saved as images/niche/ywg-965720724.jpg from the Yiwugo listing (https://ywgimg.yiwugo.com/product/shop_141041/normal/965720724/20250617/srBpricxTsFXkr2s.jpg).",
+      "pack_moq": "Retail 60-pack vs 60 × factory piece; factory MOQ 10 pieces",
+      "markup_pct": 2683.85,
+      "factory_usd": 0.3589,
+      "search_term": "衣架连接钩",
+      "why_niche": "Small plastic cascading connector hooks that hang one hanger below another; real retail demand (700+ bought in the past month on the search card); not in the published bestseller catalogs (any edition or market) and not in the Dec 4 or Dec 7 Niche editions; not taken from Best Sellers, Movers & Shakers, or Mais vendidos.",
+      "why_clean": "US: ordinary plastic closet accessory for adult clothing, not a children’s product, not electronic, no FDA/CPSC/FCC. Brazil inferred NCM 3926.90.90 (other articles of plastic); 3926.30.00 (plastic fittings for furniture) is also plausible. Siscomex destaques on 3926.90.90 are recycled food packaging (ANVISA), ballistic shields (DFPC), and medical/hospital use (ANVISA), which do not apply; 3926.30.00 has no applicable anuente. China export: ordinary plastic, no battery, magnet, or DG.",
+      "ncm": "3926.90.90",
       "ncm_source": "inferred",
-      "siscomex": "No applicable anuente for this product on 3926.20.00 or 3926.90.90 (ANVISA/DFPC destaques do not apply).",
-      "image": "images/niche/ywg-985981424.jpg",
-      "yiwu_presence": "Seller address in Yiwu Futian; Yiwugo listing live this run. A district-3 market booth listing (926472706) was also live."
+      "siscomex": "No applicable anuente for this product on 3926.90.90 or 3926.30.00.",
+      "image": "images/niche/ywg-965720724.jpg",
+      "yiwu_presence": "Yiwugo seller located in Yiwu (search card address 浙江省金华市义乌市); listing live and on sale this run (rechecked about 9:10 AM). A district-4 market booth listing (936548534) was also live."
     },
     {
-      "id": "niche-toothpaste-squeezer",
-      "name": "JIAKAI rolling-tube toothpaste squeezer seat holders, 2-pack, blue, ABS",
+      "id": "niche-shower-curtain-rings",
+      "name": "Plastic C-shape shower curtain rings / hooks, 24-pack, white",
       "market": "Amazon US",
-      "retail_price_as_shown": "USD 4.99 / 2-pack (USD 2.50/count)",
-      "retail_price_used_for_markup_usd": 4.99,
-      "retail_url": "https://www.amazon.com/dp/B09NV2D41G",
-      "listing_id": "B09NV2D41G",
-      "retail_captured": "Dec 7, 2026, about 9:21 AM Asia/Shanghai",
-      "retail_notes": "Confirmed on the amazon.com search results page for “toothpaste tube squeezer” this run (card titled “2pcs Rolling Tube Toothpaste Squeezer Toothpaste Seat Holder Stand for Bathroom Accessories（Blue,” labeled “Price, product page,” 4.4 stars, 1.9K reviews, 100+ bought in the past month, USD 4.99 / USD 2.50 per count, delivery Mon, Dec 21). This is the standing ABS roller-seat form, not a hanging clip and not a stainless roller. A metal 2-pack was also on the same search at USD 9.99 and was not used. Brazil comparables were not published.",
-      "factory_source": "Yiwugo, 优胜日用品, 义乌国际商贸城四区 2F booth 36307 (A1)",
-      "factory_url": "https://www.yiwugo.com/product/detail/947717426.html",
-      "factory_price_as_shown": "CNY 0.80 at 1,200+; CNY 0.88 at MOQ 3–1,199; SKUs 蓝色/绿色/红色 (updated 2025-04-21)",
-      "factory_unit_used_cny": 1.76,
-      "factory_unit_note": "2 × CNY 0.88, the MOQ 3–1,199 tier (the 1,200+ tier of CNY 0.80 would raise the markup). Retail is a 2-pack; factory MOQ is 3 pieces, so a like-for-like 2-piece comparison uses the small-order unit but buyers must meet MOQ 3. Official listing photo (white seat with a figure-8 roller, matching this retail form) saved as images/niche/ywg-947717426.jpg from the Yiwugo gallery (https://cbu01.alicdn.com/img/ibank/2020/291/984/20262489192_391078659.jpg). FX: factory USD = 1.76 × 0.149835 = 0.26371. Markup = (4.99 − 0.26371) / 0.26371 = 1,792.23%.",
-      "pack_moq": "Retail 2-pack vs 2 × factory unit; factory MOQ 3 pieces (disclosed)",
-      "markup_pct": 1792.23,
-      "factory_usd": 0.2637,
-      "search_term": "牙膏挤压器",
-      "why_niche": "Small bathroom ABS roller-seat that stands a toothpaste tube; real retail demand; not in the published bestseller catalogs.",
-      "why_clean": "US: ordinary plastic bathroom accessory, not a drug, not food-contact, not a children’s product, no FDA/CPSC/FCC. Brazil inferred NCM 3924.90.00 (other plastic hygiene or toilet articles); 3926.90.90 is also plausible. Siscomex ANVISA destaques on 3924.90.00 are medical use, baby bottles, nipples, pacifiers, and teething rings, which do not apply; 3926.90.90 destaques (recycled food packaging, ballistic shields, medical use) also do not apply. China export: ordinary plastic, no battery or DG.",
+      "retail_price_as_shown": "USD 5.99 / 24-pack (white)",
+      "retail_price_used_for_markup_usd": 5.99,
+      "retail_url": "https://www.amazon.com/dp/B0CLP5B655",
+      "listing_id": "B0CLP5B655",
+      "retail_captured": "Dec 14, 2026, about 9:05 AM Asia/Shanghai (rechecked 9:10 AM)",
+      "retail_notes": "Confirmed on the amazon.com product page for B0CLP5B655 (White, 24pack variant; USD price shown, 4.4 stars, 725 ratings). The sibling Black 12-pack B0CLP4YMC6 showed USD 3.99 on its product page and on the search card for “shower curtain hooks rings” (600+ bought in the past month). Plastic C-shaped snap rings, not metal rings. Brazil comparable: the amazon.com.br page requested as B0CLP4YMC6 opened on the same White 24-pack variant B0CLP5B655 and showed BRL 69,88 at about 9:05 AM Asia/Shanghai, sold and shipped by Amazon Global, import fees included (estimated BRL 13,93). Same variant and pack, so it pairs like-for-like.",
+      "factory_source": "Yiwugo, 东阳市嘉冠日用品有限公司 (Dongyang, Jinhua; Yiwugo listing, online-seller booth code 88800). The manufacturer describes itself as located in Yiwu (义乌市嘉冠日用品厂) on a sister listing.",
+      "factory_url": "https://www.yiwugo.com/product/detail/982191235.html",
+      "factory_price_as_shown": "CNY 2.50 per 套, MOQ 144 套; SKUs 白色/黑色; listing attribute 个数 12个 (12 pieces per set) (updated 2026-03-15)",
+      "factory_unit_used_cny": 5.0,
+      "factory_unit_note": "2 sets × CNY 2.50 = CNY 5.00 for 24 pieces, matching the retail 24-pack. For reference, the 12-pack black sibling at USD 3.99 against one CNY 2.50 set would be about 967.39%. Factory MOQ 144 sets is high and is disclosed. Official listing photo (white C-rings on a card marked 12 PCS) saved as images/niche/ywg-982191235.jpg from the Yiwugo listing (https://ywgimg.yiwugo.com/product/shop_273580/normal/982191235/20251222/y3BoT32WlLrlKLiX.jpg). FX: factory USD = 5.00 × 0.149523 = 0.74761. Markup = (5.99 − 0.74761) / 0.74761 = 701.21%.",
+      "pack_moq": "Retail 24-pack vs 2 × factory 12-piece sets; factory MOQ 144 sets (1,728 pieces), high MOQ disclosed",
+      "markup_pct": 701.21,
+      "factory_usd": 0.7476,
+      "search_term": "C型浴帘挂钩 浴帘环",
+      "why_niche": "Plain plastic C-shaped shower curtain rings; real retail demand; not in the published bestseller catalogs and not in the Dec 4 or Dec 7 Niche editions. The PEVA shower curtain liner in the US Dec 7 catalog is a different product.",
+      "why_clean": "US: ordinary plastic bathroom accessory, not food-contact, not a children’s product, no FDA/CPSC/FCC. Brazil inferred NCM 3924.90.00 (other plastic household or hygiene articles); 3926.90.90 is also plausible. Siscomex ANVISA destaques on 3924.90.00 are medical use, baby bottles, nipples, pacifiers, and teething rings, which do not apply; 3926.90.90 destaques also do not apply. China export: ordinary plastic, no battery or DG.",
       "ncm": "3924.90.00",
       "ncm_source": "inferred",
       "siscomex": "No applicable anuente for this product on 3924.90.00 or 3926.90.90.",
-      "image": "images/niche/ywg-947717426.jpg",
-      "yiwu_presence": "Seller booth in Yiwu International Trade City district 4, 2F; Yiwugo listing live this run."
+      "image": "images/niche/ywg-982191235.jpg",
+      "yiwu_presence": "Live Yiwugo offer this run (rechecked about 9:10 AM). Seller is registered in Dongyang (Jinhua), next to Yiwu, not a Yiwu market booth; disclosed."
     },
     {
-      "id": "niche-key-caps",
-      "name": "GoorDik key identifier caps, 20-pack, 10 colors, 2 styles, for standard flat house keys",
+      "id": "niche-chair-leg-caps",
+      "name": "Silicone chair leg floor protectors with felt bottoms, 24-pack, clear/transparent",
       "market": "Amazon US",
-      "retail_price_as_shown": "USD 4.29 / 20-pack (USD 0.21/count); a later related amazon.com search the same morning also showed USD 3.99 for the same title",
-      "retail_price_used_for_markup_usd": 4.29,
-      "retail_url": "https://www.amazon.com/dp/B0CQYV2KBD",
-      "listing_id": "B0CQYV2KBD",
-      "retail_captured": "Dec 7, 2026, about 9:21 AM Asia/Shanghai",
-      "retail_notes": "Confirmed on the amazon.com search results page for “silicone key identifier caps 20 pack” this run (exact title “20 Pack Key Color Caps Covers Tags, Soft Rubber Key Identifiers…,” labeled “Price, product page,” 4.5 stars, 1.7K reviews, 1K+ bought in the past month, USD 4.29 / USD 0.21 per count, delivery Mon, Dec 21). A later amazon.com search for a related query the same morning showed USD 3.99 for the same title; the published markup uses the first targeted-search price of USD 4.29. USD 3.99 still clears 300% at 787.64%. Not taken from the weekly Best Sellers pulls; the form was later seen at #22 in the narrow “Blank Labeling Tags” subcategory list, which is outside this week’s 12 catalog categories and is not in the published catalogs. Brazil comparables were not published.",
-      "factory_source": "Yiwugo, 千妃百货(AIFEI), 义乌国际商贸城三区 5F booth 29339 (H6)",
-      "factory_url": "https://www.yiwugo.com/product/detail/977112533.html",
-      "factory_price_as_shown": "CNY 0.15 at MOQ 30–2,999; CNY 0.14 at 3,000–999,999; CNY 0.06 at 1,000,000+ (updated 2026-06-24)",
-      "factory_unit_used_cny": 3.0,
-      "factory_unit_note": "20 × CNY 0.15, the MOQ 30–2,999 tier (lower volume tiers would raise the markup). Factory MOQ is 30 pieces vs a retail 20-pack; buyers must meet MOQ 30. Official listing photo saved as images/niche/ywg-977112533.jpg from the Yiwugo gallery (https://cbu01.alicdn.com/img/ibank/O1CN01owG7SP1RCOamRr15z_!!2914022075-0-cib.jpg). FX: factory USD = 3.00 × 0.149835 = 0.449505. Markup = (4.29 − 0.449505) / 0.449505 = 854.38%.",
-      "pack_moq": "Retail 20-pack vs 20 × factory unit; factory MOQ 30 pieces (disclosed)",
-      "markup_pct": 854.38,
-      "factory_usd": 0.4495,
-      "search_term": "钥匙识别套 钥匙帽",
-      "why_niche": "Color-coded soft caps for standard house keys; real retail demand; not in the published bestseller catalogs.",
-      "why_clean": "US: ordinary plastic/silicone key-head cover, not electronic, no FCC, no children’s product. Brazil inferred NCM 3926.90.90 (other articles of plastic); if entered as silicone rubber, 4016.99.90 is also plausible. Siscomex ANVISA/DFPC destaques on both codes are medical use, recycled food packaging, or ballistic shields, which do not apply. China export: ordinary plastic/silicone, no battery or DG.",
+      "retail_price_as_shown": "USD 9.99 / 24-pack (USD 0.42/count); list price USD 12.99 not used",
+      "retail_price_used_for_markup_usd": 9.99,
+      "retail_url": "https://www.amazon.com/dp/B0GFV4N3K8",
+      "listing_id": "B0GFV4N3K8",
+      "retail_captured": "Dec 14, 2026, about 9:00 AM Asia/Shanghai (rechecked 9:10 AM)",
+      "retail_notes": "Confirmed on the amazon.com product page (USD price shown, In Stock, 4.4 stars, 747 ratings) and on the search card for “chair leg floor protectors caps” (USD 9.99, labeled “Price, product page,” 2K+ bought in the past month). Listing says the caps fit round legs 33–50 mm and have felt bottoms bonded to the silicone. Brazil comparable not published: the amazon.com.br product page for B0GFV4N3K8 returned HTTP 404 this run.",
+      "factory_source": "Yiwugo, 广东鑫隆五金日用品, 义乌国际商贸城四区 2F booth 34619",
+      "factory_url": "https://www.yiwugo.com/product/detail/975853844.html",
+      "factory_price_as_shown": "CNY 0.13 at MOQ 2–3,999; CNY 0.12 at 4,000–79,999; CNY 0.11 at 80,000+; SKUs 透明白/灰色/粉色 3~4厘米 (updated 2025-05-20)",
+      "factory_unit_used_cny": 3.12,
+      "factory_unit_note": "24 × CNY 0.13, the MOQ 2–3,999 tier, 透明白 (transparent) SKU. Construction mismatch disclosed: the factory photo shows silicone caps with a dotted silicone base, while the retail listing says felt bottoms are bonded on; a felt-bottom version could cost more, which would lower the markup. Size: factory SKU 3–4 cm vs retail fit range 33–50 mm, so the factory cap covers only the lower part of the retail range. Other live Yiwugo chair-cap offers were cheaper (for example 987522446, CNY 0.06–0.09, MOQ 2) but were not used because their photos show colored caps rather than the clear retail form. FX: factory USD = 3.12 × 0.149523 = 0.46651. Markup = (9.99 − 0.46651) / 0.46651 = 2,041.43%. Official listing photo saved as images/niche/ywg-975853844.jpg from the Yiwugo listing (https://ywgimg.yiwugo.com/product/shop_120291/normal/975853844/20250520/2by6jRLhw3rGJItZ.jpg).",
+      "pack_moq": "Retail 24-pack vs 24 × factory piece; factory MOQ 2 pieces",
+      "markup_pct": 2041.43,
+      "factory_usd": 0.4665,
+      "search_term": "椅子脚套",
+      "why_niche": "Slip-on silicone chair-leg caps; real retail demand; not in the published bestseller catalogs and not in the Dec 4 or Dec 7 Niche editions. Different form from the Dec 4 felt furniture pads (adhesive pads) and from the felt furniture pads flagged last week.",
+      "why_clean": "US: ordinary household furniture accessory, not a children’s product, not electronic. Brazil inferred NCM 3926.90.90 (other articles of plastic, including silicone plastics); if entered as vulcanized silicone rubber, 4016.99.90 is plausible; 3926.30.00 (plastic fittings for furniture) is also plausible. Siscomex destaques on 3926.90.90 and 4016.99.90 are medical use or (3926.90.90) recycled food packaging and ballistic shields, which do not apply; 3926.30.00 has none. China export: ordinary silicone, no battery or DG.",
       "ncm": "3926.90.90",
       "ncm_source": "inferred",
-      "siscomex": "No applicable anuente for this product on 3926.90.90 or 4016.99.90.",
-      "image": "images/niche/ywg-977112533.jpg",
-      "yiwu_presence": "Seller booth in Yiwu International Trade City district 3, 5F; Yiwugo listing live this run."
+      "siscomex": "No applicable anuente for this product on 3926.90.90, 4016.99.90, or 3926.30.00.",
+      "image": "images/niche/ywg-975853844.jpg",
+      "yiwu_presence": "Seller booth in Yiwu International Trade City district 4, 2F; Yiwugo listing live this run (rechecked about 9:10 AM)."
     },
     {
-      "id": "niche-dust-plugs",
-      "name": "TKYPZY silicone USB-C / Type-C charging-port dust plugs, 50-pack, black",
+      "id": "niche-needle-threaders",
+      "name": "Gourd-shaped plastic needle threaders with wire loop, 30-piece, with clear box, 4 colors random",
       "market": "Amazon US",
-      "retail_price_as_shown": "USD 5.47 / 50-pack",
-      "retail_price_used_for_markup_usd": 5.47,
-      "retail_url": "https://www.amazon.com/dp/B0D3GFJBJ2",
-      "listing_id": "B0D3GFJBJ2",
-      "retail_captured": "Dec 7, 2026, about 9:21 AM Asia/Shanghai",
-      "retail_notes": "Confirmed on the amazon.com search results page for “USB C silicone dust plug 10 pack” this run (exact title “50 Pack Type C Anti Dust Plugs USB C Dust Cover Silicone… (Black),” labeled “Price, product page,” 4.7 stars, 702 reviews, 1K+ bought in the past month, delivery Mon, Dec 21). This pack is plugs only (no cleaning brush), which matches the factory plug SKU. A 10-pack with a cleaning brush was also on the same search at USD 6.99 and was not used, to keep pack math like-for-like. Passive silicone plugs only; no RF, battery, or magnet. Brazil comparables were not published.",
-      "factory_source": "Yiwugo, 千妃百货(AIFEI), 义乌国际商贸城三区 5F booth 29339 (H6)",
-      "factory_url": "https://www.yiwugo.com/product/detail/975992316.html",
-      "factory_price_as_shown": "CNY 0.08 at MOQ 50–999; CNY 0.06 at 1,000–9,999; CNY 0.05 at 10,000+; SKUs 透明/白色/黑色 (updated 2026-08-03). Optional 收纳盒 and 清洁毛刷 SKUs exist and were not used.",
-      "factory_unit_used_cny": 4.0,
-      "factory_unit_note": "50 × CNY 0.08, the MOQ 50–999 tier, matching the retail 50-pack count. Lower volume tiers would raise the markup. Official listing photo saved as images/niche/ywg-975992316.jpg from the Yiwugo listing (https://ywgimg.yiwugo.com/product/shop_266532/normal/975992316/20260427/WA6s5sxBX36pgpXA.jpg). FX: factory USD = 4.00 × 0.149835 = 0.59934. Markup = (5.47 − 0.59934) / 0.59934 = 812.67%.",
-      "pack_moq": "Retail 50-pack vs 50 × factory unit; factory MOQ 50 pieces",
-      "markup_pct": 812.67,
-      "factory_usd": 0.5993,
-      "search_term": "充电口防尘塞 手机防尘塞",
-      "why_niche": "Passive Type-C port dust plugs; real retail demand; not in the published bestseller catalogs.",
-      "why_clean": "US: passive silicone plug, no RF, battery, magnet, or FCC. Not a children’s product. Brazil inferred NCM 3926.90.90 (other articles of plastic); if entered as silicone rubber, 4016.99.90 is also plausible. Siscomex destaques on both codes are medical use or (on 3926.90.90) recycled food packaging and ballistic shields, which do not apply. China export: ordinary silicone/plastic, no battery or DG.",
+      "retail_price_as_shown": "USD 3.99 / 30 pieces (USD 0.13/count)",
+      "retail_price_used_for_markup_usd": 3.99,
+      "retail_url": "https://www.amazon.com/dp/B085BNTBCN",
+      "listing_id": "B085BNTBCN",
+      "retail_captured": "Dec 14, 2026, about 9:00 AM Asia/Shanghai (rechecked 9:10 AM)",
+      "retail_notes": "Confirmed on the amazon.com product page (USD price shown, In Stock, 4.6 stars, 12,325 ratings) and on the search card for “needle threaders plastic” (USD 3.99, labeled “Price, product page,” 7K+ bought in the past month). Retail pack includes a clear plastic storage box; the factory price is per loose threader, so the box is not included in the factory cost (disclosed; it would slightly lower the markup). One bullet mentions sewing needles, but the “WHAT YOU GET” line and the main image show 30 threaders and the clear box only. Brazil comparable not published: the amazon.com.br page for B085BNTBCN showed “Não disponível / Nenhuma oferta em destaque” (no featured offer), and its title says 24 pieces.",
+      "factory_source": "Yiwugo, 星瀚贸易商行 (Yiwu / 浙江省金华市义乌市 on the search card; online-seller booth code 88800). Supporting district-2 booth offers: 宝华日用品贸易有限公司, 义乌国际商贸城二区 2F booth 12957, https://www.yiwugo.com/product/detail/981538823.html, CNY 0.06, MOQ 100; 锦平缝纫配件针线, booth 14983, https://www.yiwugo.com/product/detail/987630169.html, CNY 0.06, MOQ 1,000.",
+      "factory_url": "https://www.yiwugo.com/product/detail/987551332.html",
+      "factory_price_as_shown": "CNY 0.06 each, MOQ 1; SKUs 彩色（混装）/黄色/绿色/蓝色/红色 (updated 2026-11-29)",
+      "factory_unit_used_cny": 1.8,
+      "factory_unit_note": "30 × CNY 0.06, matching the retail 30-piece count. Supporting booth listings are the same CNY 0.06. Factory photo shows the same gourd-shaped plastic body with a wire loop as the retail image. FX: factory USD = 1.80 × 0.149523 = 0.26914. Markup = (3.99 − 0.26914) / 0.26914 = 1,382.49%. Official listing photo saved as images/niche/ywg-987551332.jpg from the Yiwugo listing (https://ywgimg.yiwugo.com/product/shop_296140/normal/987551332/20261129/8SjdtIK8R5UKKzhm.jpg).",
+      "pack_moq": "Retail 30-piece pack vs 30 × factory piece; factory MOQ 1 piece",
+      "markup_pct": 1382.49,
+      "factory_usd": 0.2691,
+      "search_term": "葫芦型穿针器 穿针器",
+      "why_niche": "Small sewing aid (plastic gourd handle with a wire loop); real retail demand (7K+ bought in the past month); not in the published bestseller catalogs and not in the Dec 4 or Dec 7 Niche editions. Different product from the Dec 4 sewing clips and travel sewing kit.",
+      "why_clean": "US: ordinary sewing accessory for adults, not a children’s product, no FDA/FCC. Brazil inferred NCM 3926.90.90 (other articles of plastic; plastic body gives the essential character); 7319.90.00 (other needles/articles of heading 7319) or 8205.51.00 (household hand tools) are less likely alternatives. Siscomex destaques on 3926.90.90 do not apply; 7319.90.00 and 8205.51.00 have no applicable anuente. China export: ordinary plastic with a small steel wire, no battery or DG.",
       "ncm": "3926.90.90",
       "ncm_source": "inferred",
-      "siscomex": "No applicable anuente for this product on 3926.90.90 or 4016.99.90.",
-      "image": "images/niche/ywg-975992316.jpg",
-      "yiwu_presence": "Seller booth in Yiwu International Trade City district 3, 5F; Yiwugo listing live this run."
+      "siscomex": "No applicable anuente for this product on 3926.90.90, 7319.90.00, or 8205.51.00.",
+      "image": "images/niche/ywg-987551332.jpg",
+      "yiwu_presence": "Yiwugo seller located in Yiwu; listing live this run (rechecked about 9:10 AM). Two district-2 market booth listings were also live."
+    },
+    {
+      "id": "niche-plastic-clothespins",
+      "name": "Colored plastic spring clothespins, 48-pack, blue/green/orange/pink",
+      "market": "Amazon US",
+      "retail_price_as_shown": "USD 9.99 / 48-pack (USD 0.21/count)",
+      "retail_price_used_for_markup_usd": 9.99,
+      "retail_url": "https://www.amazon.com/dp/B09C21N51X",
+      "listing_id": "B09C21N51X",
+      "retail_captured": "Dec 14, 2026, about 9:00 AM Asia/Shanghai (rechecked 9:10 AM)",
+      "retail_notes": "Confirmed on the amazon.com product page (USD price shown, In Stock, 4.6 stars, 1,218 ratings) and on the search card for “plastic clothes pins” (USD 9.99, labeled “Price, product page,” 500+ bought in the past month). Spring-type plastic clothespins, 2.9 in long. Brazil comparable: amazon.com.br product page for the same ASIN B09C21N51X (48-pack) showed BRL 102,68 at about 9:06 AM Asia/Shanghai, shipped by Amazon, sold by ShowDecor. Same pack, like-for-like.",
+      "factory_source": "Yiwugo, 义乌金尚日用百货商行, 义乌国际商贸城四区 2F booth 34257",
+      "factory_url": "https://www.yiwugo.com/product/detail/973390867.html",
+      "factory_price_as_shown": "CNY 2.50 per 套 at MOQ 100–999; CNY 2.46 at 1,000+; SKU 50pcs一包 (updated 2025-09-05)",
+      "factory_unit_used_cny": 2.4,
+      "factory_unit_note": "48 × (CNY 2.50 / 50) = CNY 2.40, using the MOQ 100–999 tier per 50-piece bag. The listing states 50 pcs per bag in the title (50个装) and SKU (50pcs一包); the bags in the photo are not counted. Pack mismatch disclosed: factory bag is 50 pieces vs retail 48-pack, so per-piece math is used. High MOQ 100 bags (5,000 pieces) disclosed. Other Yiwugo clothespin offers were checked and not used: 986385352 is a one-piece pinch clip, not a spring pin; 978480069 is a spring pin but the bag count is not stated. FX: factory USD = 2.40 × 0.149523 = 0.35886. Markup = (9.99 − 0.35886) / 0.35886 = 2,683.85%. Official listing photo saved as images/niche/ywg-973390867.jpg from the Yiwugo listing (https://ywgimg.yiwugo.com/product/0434257/normal/973390867/20250712/rNQXkfVjzDfPJ5av.jpg).",
+      "pack_moq": "Retail 48-pack vs 48 × factory per-piece cost from a 50-piece bag; factory MOQ 100 bags (high MOQ disclosed)",
+      "markup_pct": 2683.85,
+      "factory_usd": 0.3589,
+      "search_term": "彩色塑料衣夹 弹簧衣夹",
+      "why_niche": "Everyday plastic spring clothespins; real retail demand; not in the published bestseller catalogs and not in the Dec 4 or Dec 7 Niche editions.",
+      "why_clean": "US: ordinary plastic/metal laundry accessory, not a children’s product, no FDA/CPSC/FCC. Brazil inferred NCM 3926.90.90 (other articles of plastic; plastic body); the spring is a minor metal part. Siscomex destaques on 3926.90.90 do not apply. China export: ordinary goods, no battery or DG.",
+      "ncm": "3926.90.90",
+      "ncm_source": "inferred",
+      "siscomex": "No applicable anuente for this product on 3926.90.90.",
+      "image": "images/niche/ywg-973390867.jpg",
+      "yiwu_presence": "Seller booth in Yiwu International Trade City district 4, 2F; Yiwugo listing live this run (rechecked about 9:10 AM)."
+    },
+    {
+      "id": "niche-plant-labels",
+      "name": "White plastic T-type plant tags / nursery labels, 100-pack, 2.36 × 4 in (6 × 10 cm)",
+      "market": "Amazon US",
+      "retail_price_as_shown": "USD 6.99 / 100-pack (USD 0.07/count)",
+      "retail_price_used_for_markup_usd": 6.99,
+      "retail_url": "https://www.amazon.com/dp/B09LT4HNVJ",
+      "listing_id": "B09LT4HNVJ",
+      "retail_captured": "Dec 14, 2026, about 9:08 AM Asia/Shanghai (rechecked 9:11 AM)",
+      "retail_notes": "Confirmed on the amazon.com product page (USD price shown, 4.7 stars, 882 ratings, 100+ bought in the past month) and on the search card for “plastic plant labels” (USD 6.99, labeled “Price, product page”). T-type stake labels, 2.36 × 4 in. Brazil comparable not checked for this pick (amazon.com.br search returned a verification page this run).",
+      "factory_source": "Yiwugo, 修石百货 (Yiwu / 浙江省金华市义乌市 on the search card; online-seller booth code 88800). Supporting booth offer: 欧尚百货, 义乌国际商贸城 district booth 24928, https://www.yiwugo.com/product/detail/974162762.html, CNY 4.00 per 100-piece bundle of mini T labels, MOQ 1,600 bundles (smaller mini-T form, not used).",
+      "factory_url": "https://www.yiwugo.com/product/detail/978666658.html",
+      "factory_price_as_shown": "CNY 0.02–0.07 per 张, MOQ 100; SKUs 白色5*7cm CNY 0.06; 白色6*10cm CNY 0.07; 白色一字型5*1cm CNY 0.02 (updated 2025-10-15)",
+      "factory_unit_used_cny": 7.0,
+      "factory_unit_note": "100 × CNY 0.07, the 白色6*10cm SKU, which matches the retail 6 × 10 cm T-type size and white color; the factory gallery shows the 6 × 10 cm T-type label. PVC material per listing attributes. FX: factory USD = 7.00 × 0.149523 = 1.04666. Markup = (6.99 − 1.04666) / 1.04666 = 567.84%. Official listing photo saved as images/niche/ywg-978666658.jpg from the Yiwugo listing (https://ywgimg.yiwugo.com/product/0449234A/normal/978666658/20251015/GL5P3hjvldEdBtNM.jpg).",
+      "pack_moq": "Retail 100-pack vs 100 × factory piece; factory MOQ 100 pieces",
+      "markup_pct": 567.84,
+      "factory_usd": 1.0467,
+      "search_term": "植物标签 插地标签",
+      "why_niche": "Small plastic garden stake labels; real retail demand; not in the published bestseller catalogs and not in the Dec 4 or Dec 7 Niche editions.",
+      "why_clean": "US: ordinary plastic garden label, not a pesticide, not a children’s product, no EPA/FDA/CPSC. Brazil inferred NCM 3926.90.90 (other articles of plastic). Siscomex destaques on 3926.90.90 do not apply. China export: ordinary plastic, no battery or DG. Retail copy mentions possible use as food price tags, but the product is sold and made as a garden label.",
+      "ncm": "3926.90.90",
+      "ncm_source": "inferred",
+      "siscomex": "No applicable anuente for this product on 3926.90.90.",
+      "image": "images/niche/ywg-978666658.jpg",
+      "yiwu_presence": "Yiwugo seller located in Yiwu; listing live this run (rechecked about 9:10 AM)."
     }
   ],
   "rejected": [
     {
-      "id": "reject-straw-covers",
-      "name": "Silicone straw tip covers / straw dust caps",
+      "id": "reject-toilet-seat-lifter",
+      "name": "Toilet seat lifter handles / lid lifters",
       "reason": "failed_clean_screen",
       "factory_urls": [
-        "https://www.yiwugo.com/product/detail/936799304.html",
-        "https://www.yiwugo.com/product/detail/962570715.html",
-        "https://www.yiwugo.com/product/detail/986276696.html"
+        "https://www.yiwugo.com/product/detail/946498484.html",
+        "https://www.yiwugo.com/product/detail/975502092.html",
+        "https://www.yiwugo.com/product/detail/929697938.html"
       ],
       "retail_urls": [
-        "https://www.amazon.com/dp/B0C5X5BQQT",
-        "https://www.amazon.com/Coufce-Dust-Proof-Silicone-Reusable-Toppers/dp/B0CKW2SV8F"
+        "https://www.amazon.com/dp/B0DD6MHD46",
+        "https://www.amazon.com/dp/B0D4M4TH48"
       ],
-      "notes": "Factory and Amazon listings were found (Yiwugo anti-teeth straw tips from about CNY 0.10–0.20, MOQ 5,000; letter/decorative caps from about CNY 0.79–1.14). Typical retail and factory copy is food-grade silicone for drinking straws, which is an FDA food-contact article under this week’s clean screen. Character/IP designs were also common. Not published. A like-for-like USD pack price was not finalized because the lead fails the screen first."
+      "notes": "Amazon US search cards showed USD prices (for example B0DD6MHD46 USD 7.99, 2-piece set, 500+ bought in the past month; B0D4M4TH48 USD 5.99, 2-pack). The leading listing is marketed “for Home, Office, and Toilet Training,” which points to use by young children, a CPSC children’s-product concern under this screen. Yiwugo offers found (for example 929697938 CNY 0.20–0.55, MOQ 2; 946498484 CNY 1.10, MOQ 1,200) are mostly cartoon animal designs, which adds to the child-appeal concern. Not published; failed the clean screen before pack matching."
     },
     {
-      "id": "reject-closet-dividers",
-      "name": "Closet rod size dividers, 8-pack (XXS–XXXL)",
+      "id": "reject-tire-valve-caps",
+      "name": "Tire valve stem caps",
       "reason": "incomplete_price_or_match",
-      "factory_url": "https://www.yiwugo.com/product/detail/976343971.html",
-      "factory_price_as_shown": "Yiwugo 义乌市红太阳网片有限公司, 义乌国际商贸城四区 2F booth 34587 (E1), CNY 0.85 at MOQ 1,000–1,999; CNY 0.75 at 2,000; CNY 0.35 at 20,000; listing live, official photo saved as images/niche/ywg-976343971.jpg",
+      "factory_urls": [
+        "https://www.yiwugo.com/product/detail/985819677.html",
+        "https://www.yiwugo.com/product/detail/966270037.html"
+      ],
       "retail_urls": [
-        "https://www.amazon.com/Dividers-Reusable-Clothing-XXS-XXXL-Diameter/dp/B0H1W57CF4",
-        "https://www.amazon.com/BE-TOOL-Dividers-Reusable-Wardrobe-Separators/dp/B0FY2J9FXQ"
+        "https://www.amazon.com/dp/B09R3WR43Q"
       ],
-      "notes": "Factory form is an exact round snap-on closet-rod size divider (XXS–XXXL). A later amazon.com search for this query was blocked from the fetch provider, and no USD product-page or search-card price was confirmed on a page loaded this run. Third-party index prices were not used. High MOQ 1,000 would need to be disclosed if published later. Nursery-labeled PATIKIL listings were skipped."
+      "notes": "Yiwugo search 气门嘴帽 found live offers (for example CNY 0.11–0.91, MOQ 2). The amazon.com search cards for “tire valve stem caps” showed no prices, and the product page for B09R3WR43Q showed no featured offer this run, so no USD retail price was confirmed. Some factory caps are glow-in-the-dark, which would need a materials check."
     },
     {
-      "id": "reject-shoe-horn",
-      "name": "Foldable / portable travel shoe horn",
+      "id": "reject-stitch-markers",
+      "name": "Knitting / crochet stitch markers",
       "reason": "incomplete_price_or_match",
-      "factory_url": "https://www.yiwugo.com/product/detail/975003479.html",
-      "factory_price_as_shown": "Yiwugo 义乌基西鞋油清洁用品厂, 义乌国际商贸城四区 2F booth 35142, CNY 3.00, MOQ 500, unscented foldable hook-style shoe horn; official photo saved as images/niche/ywg-975003479.jpg (PNG from the listing)",
-      "notes": "Factory page and price were confirmed. No Amazon US product-page or search-card USD price was confirmed this run. An alternate factory listing (986709852, CNY 2.20–2.40, MOQ 500) is scented (茉莉花香 / 柠檬香 / 海洋香 / 桂花香) and would fail the clean screen (fragrance / possible MSDS), so it was not used."
-    },
-    {
-      "id": "reject-luggage-loops",
-      "name": "PVC luggage tag loops / bag identifier straps",
-      "reason": "incomplete_price_or_match",
-      "factory_url": "https://www.yiwugo.com/product/detail/965471076.html",
-      "factory_price_as_shown": "Yiwugo 海淘优选日用百货, 义乌市北苑街道45栋 (产业带), CNY 0.24 at MOQ 100–999; CNY 0.18 at 1,000; CNY 0.16 at 10,000; colorful PVC worm-loop straps; official photo saved as images/niche/ywg-965471076.jpg",
+      "factory_url": "https://www.yiwugo.com/product/detail/939839388.html",
+      "factory_price_as_shown": "Yiwugo 老奶奶针线, 义乌国际商贸城二区 2F booth 13978, CNY 0.04 each, MOQ 1,500, SKUs 彩色大号/小号",
       "retail_urls": [
-        "https://www.amazon.com/Mini-Skater-Luggage-Identification-Backpacks/dp/B0FDWMJND9",
-        "https://www.amazon.com/SBYURE-Colourful-Luggage-Orange-Yellow/dp/B0FCFFLL1R",
-        "https://www.amazon.com/Luggage-Tag-Loops-Colorful-Backpacks/dp/B0GR4C1JRL"
+        "https://www.amazon.com/dp/B08LZ211YF",
+        "https://www.amazon.com/dp/B0GWZFK8H4"
       ],
-      "notes": "Factory form is a like-for-like colorful PVC luggage-tag loop. Amazon US ASINs were identified, but no USD price was confirmed on a product page or search card loaded this run. Third-party index prices were not used. A district-3 alternate (978359851, CNY 0.60, MOQ 1, 新华升贸易) was also live."
+      "notes": "Amazon US product pages confirmed USD 5.99 for LUNARM 220-piece closed ring markers (B08LZ211YF) and USD 5.99 for 200-piece locking markers (B0GWZFK8H4). The factory offer found is an open spiral ring (开口计数环), a different form from the closed rings and from locking clips, so a like-for-like match was not confirmed. High MOQ 1,500."
     },
     {
-      "id": "reject-book-darts",
-      "name": "Book darts / metal book page holders",
-      "reason": "incomplete_price_or_match",
-      "notes": "Yiwugo searches for 书签夹, book dart, 金属书页夹, and 书页固定器 did not turn up the metal “book dart” point form. Results were decorative bookmarks, paper reading cards, or unrelated clips. No like-for-like factory offer was attached, and no matching retail page was priced."
-    },
-    {
-      "id": "reject-eyeglass-retainers",
-      "name": "Adult eyeglass retainers / 眼镜绳",
+      "id": "reject-seam-rippers",
+      "name": "Seam rippers, 2-piece sets",
       "reason": "incomplete_price_or_match",
       "factory_urls": [
-        "https://www.yiwugo.com/product/detail/985910624.html",
-        "https://www.yiwugo.com/product/detail/962102997.html"
+        "https://www.yiwugo.com/product/detail/972756372.html",
+        "https://www.yiwugo.com/product/detail/939839622.html"
       ],
-      "notes": "Several live Yiwugo listings were found (for example CNY 0.42–0.60, MOQ 1, and CNY 1.00–1.13, MOQ 2). Listings marketed for children were skipped. No Amazon US adult product page or search-card USD price was confirmed this run."
-    },
-    {
-      "id": "reject-waist-extenders",
-      "name": "Elastic / button waist extenders, 6-pack",
-      "reason": "incomplete_price_or_match",
-      "factory_url": "https://www.yiwugo.com/product/detail/977278822.html",
-      "factory_price_as_shown": "Yiwugo 锦源百货供应链, 义乌市大陈镇大陈二村 (产业带), CNY 0.39, MOQ 2, elastic adjustable pants extender, SKUs in black/blue/white/khaki/grey; official photo saved as images/niche/ywg-977278822.jpg. Listing updated 2026-11-10.",
+      "factory_price_as_shown": "Yiwugo 柴知道好物百货商行 CNY 0.25 at MOQ 10–9,999 (972756372); 老奶奶针线 CNY 0.23 小号 / CNY 0.32 小号高质量, MOQ 2,000 (939839622)",
       "retail_urls": [
-        "https://www.amazon.com/dp/B08THDDGH6",
-        "https://www.amazon.com/dp/B08THMR15Z"
+        "https://www.amazon.com/dp/B07YFSX6YF",
+        "https://www.amazon.com/dp/B0DM8T2XFV",
+        "https://www.amazon.com/dp/B0F9KNZ39G"
       ],
-      "notes": "Factory page and price were confirmed (like-for-like elastic button extender). Amazon US ASINs were identified (J.CARP 6-packs), but no USD price was confirmed on a product page or search card loaded this run. Third-party index prices (about USD 6.99) were not used. A metal no-sew jean-button form (939840434, CNY 0.78, MOQ 2, 老奶奶针线, district 2) was also live."
+      "notes": "Amazon US product pages confirmed USD 4.99 (B07YFSX6YF, 2 pcs: one large 5 in ergonomic ripper plus one small 3.5 in ripper) and USD 6.99 (B0DM8T2XFV, 2 pcs, large ergonomic handles). Factory offers are small capped plastic-handle rippers only, and the large ergonomic piece in the retail sets was not matched, so like-for-like was not confirmed. The 4-piece FIVEIZERO set (USD 4.99) also includes thread snips."
     },
     {
-      "id": "reject-sock-clips",
-      "name": "Sock pairing clips (laundry sock locks)",
+      "id": "reject-shoe-trees",
+      "name": "Adjustable plastic shoe trees, 2 pairs",
       "reason": "incomplete_price_or_match",
-      "notes": "Yiwugo searches for 袜子配对夹, 袜子夹配对, and 袜子整理夹 returned unrelated goods (sock hangers, hair clips, children’s apparel), not the small pairing clips that keep a sock pair together in the wash. Amazon US listings were identified (for example Cyclops B006S3Y4A0 and SNIPSIE B0BHWQVTLZ), but without a like-for-like live factory offer the lead was not priced. This is not last week’s sewing/wonder-clip form."
-    },
-    {
-      "id": "reject-fridge-liners",
-      "name": "Fridge / cupboard shelf liners (EVA)",
-      "reason": "incomplete_price_or_match",
-      "factory_urls": [
-        "https://www.yiwugo.com/product/detail/942266588.html",
-        "https://www.yiwugo.com/product/detail/984943766.html"
+      "factory_url": "https://www.yiwugo.com/product/detail/943334202.html",
+      "factory_price_as_shown": "Yiwugo 义乌基西鞋油清洁用品厂, 义乌国际商贸城四区 2F booth 35142, CNY 5.00 per 双 (pair) at MOQ 10–99 pairs; CNY 3.80 at 100–1,999; CNY 2.50 at 2,000+",
+      "retail_urls": [
+        "https://www.amazon.com/dp/B0F23JPK4W"
       ],
-      "notes": "Yiwugo listings were found (for example CNY 1.68–7.48 per roll, MOQ 120, 伽美地垫, district 4). Some factory titles say 食品级. No Amazon US retail price was confirmed this run. If retried, it would need non-food-contact claims and a disclosed clean-screen read."
-    },
-    {
-      "id": "reject-wine-markers",
-      "name": "Silicone wine-glass markers",
-      "reason": "incomplete_price_or_match",
-      "notes": "Yiwugo searches for 硅胶酒杯标记, 红酒杯识别器, and 酒杯识别环 were run. No clean, priced, like-for-like factory-plus-Amazon-US pair was confirmed on pages loaded this run."
-    },
-    {
-      "id": "reject-bag-clips",
-      "name": "Chip / bag sealing clips",
-      "reason": "incomplete_price_or_match",
-      "factory_urls": [
-        "https://www.yiwugo.com/product/detail/977455246.html"
-      ],
-      "notes": "Yiwugo listings were found (for example CNY 0.30–0.35, MOQ 1, 义乌琳琳厨房日用百货, district 4). The form is not in this week’s published bestseller catalogs. No Amazon US retail price was confirmed this run."
-    },
-    {
-      "id": "reject-cable-clips",
-      "name": "Adhesive cable / cord clips (not wall hooks)",
-      "reason": "incomplete_price_or_match",
-      "factory_urls": [
-        "https://www.yiwugo.com/product/detail/979315394.html",
-        "https://www.yiwugo.com/product/detail/938616895.html"
-      ],
-      "notes": "Yiwugo listings were found (for example CNY 1.50–1.60, MOQ 200, 凯达百货, district 3; and a 20-piece set at CNY 1.70–1.90, MOQ 360). This is a small cord-clip form, distinct from this week’s published adhesive wall hooks and from Command adhesive light clips seen on Best Sellers. No Amazon US retail price was confirmed this run."
-    },
-    {
-      "id": "reject-plant-saucers",
-      "name": "Plastic plant saucers / flower-pot trays",
-      "reason": "incomplete_price_or_match",
-      "factory_urls": [
-        "https://www.yiwugo.com/product/detail/966706919.html",
-        "https://www.yiwugo.com/product/detail/978349651.html"
-      ],
-      "notes": "Yiwugo listings were found (for example CNY 0.58–22.79 depending on size, MOQ 2). Felt furniture pads from last week’s Niche edition were not reused. No Amazon US retail price was confirmed this run."
+      "notes": "Amazon US product page confirmed USD 7.99 for a 2-pair adjustable-length shoe tree (plastic toe form on twin metal rods with a heel knob). The factory photo shows a spring shoe stretcher with a toe block and a heel block joined by a coil spring, a different construction, so a like-for-like match was not confirmed."
     }
   ],
   "coverage": {
-    "candidates_pursued": 17,
-    "note_on_count": "Seventeen product-type leads from the suggested list were pursued far enough to try to attach a retail price and/or a factory price. Four published. None of the fully priced candidates failed the 300% markup gate. One lead (silicone straw tip covers) failed the clean screen because typical listings are food-grade drinking accessories (FDA food-contact). Twelve could not be published because a USD product page or search-card price would not load, or a like-for-like factory match could not be confirmed. Counts: 4 + 0 + 1 + 12 = 17. Stainless tablecloth clips from last week were not retried. Brazil and Mercado Livre comparables were not published (no confirmed BRL product-page prices this run). Amazon.com product-detail pages often showed no USD featured offer from this environment; published USD prices are from amazon.com search cards labeled “Price, product page” with US delivery dates, paired to an ASIN whose title matches the card.",
-    "published": 4,
+    "candidates_pursued": 11,
+    "note_on_count": "Eleven fresh product-type leads were pursued far enough to try to attach a retail price and/or a factory price. Six published. None of the fully priced candidates failed the 300% markup gate. One lead (toilet seat lifter handles) failed the clean screen because leading listings are marketed for toilet training and factory designs are mostly cartoon animals. Four could not be published because no USD price was shown (tire valve stem caps) or a like-for-like factory match could not be confirmed (stitch markers, seam rippers, shoe trees). Counts: 6 + 0 + 1 + 4 = 11. Prior Niche picks and last week’s incomplete leads (closet dividers, shoe horns, luggage loops, waist extenders, and others) were not reused; luggage-loop and shoe-horn search pages were loaded only while testing Amazon access. None of the picks is in the published bestseller catalogs (all editions and markets) or in the Dec 4 or Dec 7 Niche editions. Amazon.com product pages showed USD prices this run (delivery location shown as China), and the search cards agreed. Brazil comparables were published for three picks (hanger connector hooks, shower curtain rings, plastic clothespins) from amazon.com.br product pages with BRL prices; Mercado Livre returned a TLS connection error.",
+    "published": 6,
     "failed_margin": 0,
     "failed_clean_screen": 1,
-    "incomplete_price_or_match": 12,
+    "incomplete_price_or_match": 4,
     "markup_range_published_pct": [
-      812.67,
-      1792.23
+      567.84,
+      2683.85
     ],
     "margin_definition": "factory-to-retail markup = (marketplace retail − Yiwu/1688 ex-works unit price) / ex-works unit price. Not landed net margin. No freight, duty, or fee estimates.",
     "fx": {
       "source": "https://open.er-api.com/v6/latest/USD and https://open.er-api.com/v6/latest/CNY",
       "provider": "https://www.exchangerate-api.com",
-      "time_last_update_utc": "Mon, 07 Dec 2026 00:02:31 +0000",
-      "time_last_update_asia_shanghai": "Monday, Dec 7, 2026, 8:02 AM Asia/Shanghai",
-      "USD_CNY": 6.674023,
-      "USD_BRL": 5.700385,
-      "CNY_USD": 0.149835,
-      "CNY_BRL": 0.850919
+      "time_last_update_utc": "Mon, 14 Dec 2026 00:02:31 +0000",
+      "time_last_update_asia_shanghai": "Monday, Dec 14, 2026, 8:02 AM Asia/Shanghai",
+      "USD_CNY": 6.687954,
+      "USD_BRL": 5.743835,
+      "CNY_USD": 0.149523,
+      "CNY_BRL": 0.864603
     },
-    "capture_window": "Monday, Dec 7, 2026, about 9:15–9:30 AM Asia/Shanghai",
+    "capture_window": "Monday, Dec 14, 2026, about 8:53–9:11 AM Asia/Shanghai",
     "not_from_bestseller_lists": true,
-    "brazil_comparables": "Not published. Inferred NCMs and Siscomex notes are still shown so a Brazil import read is possible."
+    "brazil_comparables": "Published for 3 of 6 picks from amazon.com.br product pages: hanger connector hooks B08CS8DQ8P BRL 104,59 (Amazon Global, import fees included); C-shape shower curtain rings B0CLP5B655 white 24-pack BRL 69,88 (Amazon Global, import fees included); plastic clothespins B09C21N51X 48-pack BRL 102,68 (sold by ShowDecor, shipped by Amazon). Not published for chair leg caps (amazon.com.br 404), needle threaders (no featured offer; BR title says 24 pieces), or plant labels (not checked). Mercado Livre was not reachable (TLS connection error)."
   }
 }
